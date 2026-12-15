@@ -1,0 +1,38 @@
+/* STYLES COMMUNS À TOUTES LES PAGES ===================================== */
+* { box-sizing: border-box; }
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+    color: #222;
+}
+
+/* SECTION PRINCIPALE avec un padding pour ajouter des marges sur les bords----------------------*/
+.center-main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.page-title {
+    text-align: center;
+    font-size: 1.4rem;
+    margin-bottom: 10px;
+}
+
+/* BOUTONS -------------------------------------*/
+.btn {
+    display: block;
+    width: 190px;
+    padding: 6px;
+    text-align: center;
+    font-size: 1rem;
+    color: #222;
+    text-decoration: none;
+    background: #fff;
+    border: 2px solid #222;
+    box-shadow: 2px 2px 0 #222;
+    cursor: pointer;
+}
+
+.btn:hover { background: #f0f0f0; }

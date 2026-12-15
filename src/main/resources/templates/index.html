@@ -2,13 +2,13 @@
 <!-- Mise en place du layout -->
 <html xmlns:th="http://www.thymeleaf.org" data-th-replace="~{layouts/layout :: layout-projet(titrePage=~{:: title},
                                                          contenuPage=~{:: .center-main},
-                                                         ressourcesSupp=~{},
+                                                         ressourcesSupp=~{:: link},
                                                          profilEntete='visiteur')}"
       lang="fr">
 <head>
     <meta charset="UTF-8">
     <title>Accueil</title>
-    <link rel="stylesheet" href="/css/kat.css">
+    <link rel="stylesheet" href="/css/index.css">
 </head>
 
 <body>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<!-- Mise en place du layout -->
+<html xmlns:th="http://www.thymeleaf.org" data-th-replace="~{layouts/layout :: layout-projet(titrePage=~{:: title},
+                                                         contenuPage=~{:: .center-main},
+                                                         ressourcesSupp=~{:: link},
+                                                         profilEntete='')}"
+      lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Accueil</title>
+    <link rel="stylesheet" href="/css/inscription.css">
+</head>
+
+<body>
+
+<main class="center-main">
+    <h1 class="page-title">Nouveau Profil</h1>
+
+    <form class="form-profil" action="#" method="post">
+        <div class="grille">
+            <label for="pseudo">Pseudo (*) :</label>
+            <input type="text" id="pseudo" name="pseudo" required>
+
+            <label for="nom">Nom (*) :</label>
+            <input type="text" id="nom" name="nom" required>
+
+            <label for="prenom">Prénom (*) :</label>
+            <input type="text" id="prenom" name="prenom" required>
+
+            <label for="email">Email (*) :</label>
+            <input type="email" id="email" name="email" required>
+
+            <label for="telephone">Téléphone :</label>
+            <input type="tel" id="telephone" name="telephone">
+
+            <label for="rue" class="nouvelle-ligne">Adresse (*) :</label>
+            <div class="adresse">
+                <input type="text" id="rue" name="rue" placeholder="Rue" required>
+                <input type="text" name="codePostal" placeholder="Code Postal" required>
+                <input type="text" name="ville" placeholder="Ville" required>
+            </div>
+
+            <label for="motDePasse">Mot de passe (*) :</label>
+            <input type="password" id="motDePasse" name="motDePasse" required>
+
+            <label for="confirmation">Confirmation (*) :</label>
+            <input type="password" id="confirmation" name="confirmation" required>
+        </div>
+
+        <div class="profil-boutons">
+            <button type="submit" class="btn">Créer</button>
+            <a href="#" th:href="@{/}" class="btn">Annuler</a>
+        </div>
+    </form>
+</main>
+
+</body>
+</html>

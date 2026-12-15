@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<!-- Mise en place du layout -->
+<html xmlns:th="http://www.thymeleaf.org" data-th-replace="~{layouts/layout :: layout-projet(titrePage=~{:: title},
+                                                         contenuPage=~{:: .center-main},
+                                                         ressourcesSupp=~{:: link},
+                                                         profilEntete='')}"
+      lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Accueil</title>
+    <link rel="stylesheet" href="/css/connexion.css">
+</head>
+
+<body>
+
+<main class="center-main">
+    <div class="connexion">
+
+        <form action="#" method="post">
+            <div class="champ">
+                <label for="identifiant">Identifiant :</label>
+                <input type="text" id="identifiant" name="identifiant" required>
+            </div>
+
+            <div class="champ">
+                <label for="motDePasse">Mot de passe :</label>
+                <input type="password" id="motDePasse" name="motDePasse" required>
+            </div>
+
+            <div class="connexion-actions">
+                <button type="submit" class="btn">Connexion</button>
+                <a href="#">Mot de passe oublié</a>
+            </div>
+        </form>
+
+        <a href="#" th:href="@{/inscription}" class="btn btn-creer">Créer un compte</a>
+
+    </div>
+</main>
+
+</body>
+</html>

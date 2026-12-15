@@ -1,0 +1,18 @@
+/* PAGE PROFIL ============================================================ */
+.profil {
+    max-width: 360px;
+    margin: 40px auto;
+}
+
+.profil-infos {
+    display: grid;
+    grid-template-columns: auto 1fr;   /* libellé | valeur */
+    gap: 20px 60px;
+    margin-bottom: 40px;
+    font-size: 0.9rem;
+}
+
+.btn-modifier {
+    width: 100%;
+    padding: 12px;
+}
