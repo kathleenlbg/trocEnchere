@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<!-- Mise en place du layout -->
+<html xmlns:th="http://www.thymeleaf.org" data-th-replace="~{layouts/layout :: layout-projet(titrePage=~{:: title},
+                                                         contenuPage=~{:: .center-main},
+                                                         ressourcesSupp=~{},
+                                                         profilEntete='visiteur')}"
+      lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Accueil</title>
+    <link rel="stylesheet" href="/css/kat.css">
+</head>
+
+<body>
+
+<main class="center-main">
+    <h1>Liste des enchères</h1>
+    <!-- ===== FILTRES ===== -->
+    <form class="filtres" action="#" method="get">
+        <div class="filtres-champs">
+            <h2>Filtres :</h2>
+
+            <div class="recherche">
+                <span class="recherche-icone" aria-hidden="true">&#128269;</span>
+                <label>
+                    <input type="search" name="nomArticle" placeholder="Le nom de l'article contient">
+                </label>
+            </div>
+
+            <div class="champ-categorie">
+                <label for="categorie">Catégorie :</label>
+                <select id="categorie" name="categorie">
+                    <option value="" selected>Toutes</option>
+                    <option value="1">Ameublement</option>
+                    <option value="2">Informatique</option>
+                    <option value="3">Sport&amp;Loisirs</option>
+                    <option value="4">Vêtements</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="filtres-boutons">
+            <button type="submit" class="btn">Rechercher</button>
+            <button type="reset" class="btn">Annuler</button>
+        </div>
+    </form>
+
+    <!-- ===== LISTE DES ENCHÈRES ===== -->
+    <section class="liste-encheres">
+
+        <article class="carte-enchere">
+            <div class="carte-image">
+                <img src="images/no-image.png" alt="Image de l'article">
+            </div>
+            <div class="carte-infos">
+                <h3><a href="#">Disque Dur</a></h3>
+                <p>Prix : 1 point(s)</p>
+                <p>Fin de l'enchère : 01/06/2025</p>
+                <p>Vendeur : coach_toto</p>
+            </div>
+        </article>
+
+        <article class="carte-enchere">
+            <div class="carte-image">
+                <img src="images/no-image.png" alt="Image de l'article">
+            </div>
+            <div class="carte-infos">
+                <h3><a href="#">Baskets blanches (femme)</a></h3>
+                <p>Prix : 3 point(s)</p>
+                <p>Fin de l'enchère : 01/10/2025</p>
+                <p>Vendeur : coach_titi</p>
+            </div>
+        </article>
+
+        <article class="carte-enchere">
+            <div class="carte-image">
+                <img src="images/no-image.png" alt="Image de l'article">
+            </div>
+            <div class="carte-infos">
+                <h3><a href="#">Combinaison Spider-Man</a></h3>
+                <p>Prix : 8 point(s)</p>
+                <p>Fin de l'enchère : 12/06/2025</p>
+                <p>Vendeur : venom</p>
+            </div>
+        </article>
+
+        <article class="carte-enchere">
+            <div class="carte-image">
+                <img src="images/no-image.png" alt="Image de l'article">
+            </div>
+            <div class="carte-infos">
+                <h3><a href="#">Paire de chaussettes</a></h3>
+                <p>Prix : 1 point(s)</p>
+                <p>Fin de l'enchère : 01/09/2025</p>
+                <p>Vendeur : chausse_pieds</p>
+            </div>
+        </article>
+
+    </section>
+</main>
+
+</body>
+</html>
