@@ -12,7 +12,7 @@ change selon la page consultée
 3 styles de pages différents :
 - "mode visiteur" = page d'accueil du site où personne n'est connecté (pour la page 1)
 - "mode connecté"= l'ensemble des pages visibles pour le visiteur connecté (toutes sauf les pages 1,2 et 5)
-- "mode connexion" = concerne uniquement les pages de connexion et de création de profil (pages 2 et 5)-->
+-->
 
 
 <header data-th-fragment="frag-entete(mode)">
@@ -35,14 +35,14 @@ change selon la page consultée
           <a href="#"> Se déconnecter </a>
         </span>
     </nav>
+    <div class="infos-session">
+        <p id="date-jour">Date du jour :
+            <!-- fonctionnalité de thymeleaf qui permet de récupérer la date du jour et la formater comme on veut-->
+            <span data-th-text="${#temporals.format(#temporals.createToday(), 'dd/MM/yyyy')}"></span>
+        </p>
+        <p data-th-if="${mode =='connecté'}"> Participant : coach_toto</p>
+    </div>
 
-    <p id="date-jour">Date du jour :
-        <!-- fonctionnalité de thymeleaf qui permet de récupérer la date du jour et la formater comme on veut-->
-        <span data-th-text="${#temporals.format(#temporals.createToday(), 'dd/MM/yyyy')}"></span>
-    </p>
-
-    <p data-th-if="${mode =='connecté'}"> Participant : coach_toto</p>
-    <!-- créer un mode session pour que le nom de l'utilisateur soit correct ?-->
 </header>
 
 </body>

@@ -1,0 +1,47 @@
+/*bandeau header visible sur l'ensemble des pages, qui sera chargé en complément du fichier general.css*/
+
+header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    row-gap: 10px;
+    padding: 15px 20px;
+}
+
+/* logo et titre alignés sur la même ligne */
+#nav-title {
+    grid-column: 1;
+    grid-row: 1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/*taille du logo */
+#nav-title img {
+    height: 40px;
+}
+/*menu de navigation*/
+nav,
+nav span {
+    display: flex;
+    gap: 15px;
+}
+
+nav {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+    font-size: 0.9rem;
+}
+
+/*cadre session partiicpant avec date du jour*/
+.infos-session {
+    grid-column: 2;
+    grid-row: 2;
+    justify-self: end;
+    border: 2px solid #222;
+    padding: 5px 10px;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
