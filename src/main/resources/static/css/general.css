@@ -1,0 +1,63 @@
+/* STYLES COMMUNS À TOUTES LES PAGES =========================================================== */
+* { box-sizing: border-box; }
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+    color: #222;
+}
+
+/* SECTION PRINCIPALE avec un padding pour ajouter des marges sur les bords ----------------------*/
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.center-main {
+    flex: 1;   /* le contenu prend toute la place disponible et pousse le footer en bas */
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.page-title {
+    text-align: center;
+    font-size: 1.4rem;
+    margin-bottom: 10px;
+}
+
+/* BOUTONS ------------------------------------------------------------------------------------------*/
+.btn {
+    display: block;
+    width: 190px;
+    padding: 6px;
+    text-align: center;
+    font-size: 1rem;
+    color: #222;
+    text-decoration: none;
+    background: #fff;
+    border: 2px solid #222;
+    box-shadow: 2px 2px 0 #222;
+    cursor: pointer;
+}
+
+.btn:hover { background: #f0f0f0; }
+
+/* FOOTER ------------------------------------------------------------------------------------------*/
+
+footer {
+    height: 40px;
+    margin-top: 40px;
+    display: flex;
+    align-items: center;          /* centre le texte verticalement */
+    justify-content: center;      /* centre le texte horizontalement */
+    background: #004982;
+    color: #fff;
+    font-size: 0.85rem;
+}
+
+footer p {
+    margin: 0;
+}
