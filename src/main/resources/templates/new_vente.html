@@ -18,7 +18,7 @@
 <main class="center-main">
     <h1 class="page-title">Nouvelle vente</h1>
 
-    <form action="#" method="post">
+    <form th:action="@{/ajout_photo}" method="post">
         <div class="champs">
             <div class="champ">
                 <label for="article">Article (*) :</label>
@@ -64,11 +64,12 @@
         <div class="actions">
             <button type="submit" class="btn">Suivant</button>
             <button type="submit" form="form-annulation" class="btn">Annuler la vente</button>
-            <a href="index.html" class="btn">Annuler</a>
+            <a th:href="@{/index_logged}" class="btn">Annuler</a>
         </div>
     </form>
 
-    <form id="form-annulation" action="#" method="post"></form>
+
+    <form id="form-annulation" th:action="@{/annuler_vente}" method="post"></form>
 </main>
 </body>
 </html>

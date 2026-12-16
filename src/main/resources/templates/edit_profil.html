@@ -18,7 +18,7 @@
 <main class="center-main">
     <h1 class="page-title">Mon profil</h1>
 
-    <form action="#" method="post">
+    <form th:action="@{/vendeur_profil}" method="post">
         <div class="champs">
             <div class="champ">
                 <span class="libelle">Pseudo :</span>
@@ -56,13 +56,13 @@
 
         <div class="actions">
             <button type="submit" class="btn">Modifier</button>
-            <a href="page9_modif_mdp" class="btn">Modifier mot de passe</a>
+            <a th:href="@{/modif_mdp}" class="btn">Modifier mot de passe</a>
             <button type="submit" form="form-suppression" class="btn">Supprimer mon compte</button>
-            <a href="page8_mon_profil.html_mdp" class="btn">Annuler</a>
+            <a th:href="@{/vendeur_profil}" class="btn">Annuler</a>
         </div>
     </form>
 
-    <form id="form-suppression" action="#" method="post"></form>
+    <form id="form-suppression" th:action="@{/supprimer_compte}" method="post"></form>
 </main>
 
 </body>

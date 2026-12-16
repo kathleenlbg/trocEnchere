@@ -2,6 +2,7 @@ package fr.eni.projet.trocencherenew.controller;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
 
 @Controller
 public class controller {
@@ -74,5 +75,30 @@ public class controller {
     @GetMapping("/vente_cloturee")
     public String afficherVenteCloturee() {
         return "vente_cloturee";
+    }
+
+    @PostMapping("/vendeur_profil")
+    public String enregistrerProfil(){
+        return "redirect:/vendeur_profil";
+    }
+
+    @PostMapping("/supprimer_compte")
+    public String supprimerCompte(){
+        return "redirect:/";
+    }
+
+    @PostMapping("/annuler_vente")
+    public String annulerVente(){
+        return "redirect:/";
+    }
+
+    @PostMapping("/ajout_photo")
+    public String ajoutPhoto(){
+        return "redirect:/ajout_photo";
+    }
+
+    @PostMapping("/new_photo")
+    public String newPhoto(){
+        return "redirect:/index_logged";
     }
 }
