@@ -1,4 +1,4 @@
-/* STYLES COMMUNS À TOUTES LES PAGES =========================================================== */
+/* STYLES COMMUNS À TOUTES LES PAGES ===================================== */
 * { box-sizing: border-box; }
 
 body {
@@ -7,7 +7,9 @@ body {
     color: #222;
 }
 
-/* SECTION PRINCIPALE avec un padding pour ajouter des marges sur les bords ----------------------*/
+
+/* SECTION PRINCIPALE avec un padding pour ajouter des marges sur les bords----------------------*/
+
 body {
     min-height: 100vh;
     display: flex;
@@ -28,7 +30,7 @@ body {
     margin-bottom: 10px;
 }
 
-/* BOUTONS ------------------------------------------------------------------------------------------*/
+/* BOUTONS -------------------------------------*/
 .btn {
     display: block;
     width: 190px;
@@ -45,10 +47,109 @@ body {
 
 .btn:hover { background: #f0f0f0; }
 
-/* FOOTER ------------------------------------------------------------------------------------------*/
+/*rangée de boutons*/
+.actions{
+    display: flex;
+    justify-content: center;
+    gap:40px;
+    margin-top: 20px;
+}
 
+/* FORMULAIRES : LES CHAMPS ---------------------------------------------
+   Utilisé par : nouvelle-vente, mon-profil, modifier-mot-de-passe */
+
+/* Les champs rangés sur deux colonnes de même largeur */
+.champs {
+    max-width: 1000px;
+    margin: 30px auto 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    row-gap: 20px;       /* espace entre les lignes */
+    column-gap: 40px;    /* espace entre les deux colonnes */
+}
+
+/* Une ligne = un libellé + un champ */
+.champ {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* Les libellés sont collés à droite, près du champ.
+   Leur largeur (width) est réglée par chaque page, car elle change d'une page à l'autre.
+   .libelle : un libellé qui n'est pas une balise <label> (page mon profil) */
+.champ label,
+.champ .libelle {
+    flex-shrink: 0;
+    text-align: right;
+}
+
+/* Les zones de saisie prennent toute la place restante */
+.champ input,
+.champ select,
+.champ textarea {
+    width: 100%;
+    padding: 5px;
+    border: 2px solid #222;
+}
+
+
+/* DÉTAIL D'UNE VENTE ---------------------------------------------------
+   Utilisé par : detail-vente-encherir, detail-vente-vendeur,
+                 vente-remportee, vente-terminee-vendeur */
+
+/* Deux zones côte à côte : les informations à gauche, la photo à droite (200px).
+   Pas de largeur maximale ici : le bloc prend toute la largeur de .center-main */
+.detail {
+    margin-top: 30px;
+    display: grid;
+    grid-template-columns: 1fr 200px;
+    gap: 20px;
+}
+
+/* Les informations rangées sur deux colonnes de même largeur */
+.detail dl {
+    margin: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    row-gap: 25px;      /* espace entre les lignes */
+    column-gap: 20px;   /* espace entre les deux colonnes */
+}
+
+/* Une ligne = un libellé (dt) + une valeur (dd) */
+.detail dl div {
+    display: flex;
+    gap: 30px;
+}
+
+/* Retrait, Vendeur, Téléphone : chacun sur sa propre ligne, sur toute la largeur */
+.detail .ligne--large {
+    grid-column: 1 / -1;   /* de la première à la dernière colonne */
+}
+
+/* Tous les libellés ont la même largeur et sont collés à droite, près de la valeur */
+.detail dt {
+    width: 130px;
+    flex-shrink: 0;
+    text-align: right;
+    white-space: nowrap;   /* le libellé reste sur une seule ligne */
+}
+
+/* On enlève la marge que le navigateur met devant les valeurs */
+.detail dd {
+    margin: 0;
+}
+
+/* Photo de l'article, posée en bas de sa colonne */
+.detail img {
+    width: 200px;
+    align-self: end;
+    border: 2px solid gray;
+}
+
+/* FOOTER ------------------------------------------------------------------*/
 footer {
-    height: 40px;
+    height: 45px;
     margin-top: 40px;
     display: flex;
     align-items: center;          /* centre le texte verticalement */
