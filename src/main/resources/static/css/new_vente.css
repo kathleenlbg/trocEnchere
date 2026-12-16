@@ -1,0 +1,46 @@
+
+.champs {
+    max-width: 1000px;
+    margin: 30px auto 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    row-gap: 20px;       /* espace entre les lignes */
+    column-gap: 40px;    /* espace entre les deux colonnes */
+}
+
+
+.champ {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+
+.champ label {
+    width: 170px;
+    flex-shrink: 0;
+    text-align: right;
+}
+
+/* zones de saisie */
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 5px;
+    border: 2px solid #222;
+}
+
+/* retrait */
+.champ--large {
+    grid-column: 1 / -1;
+}
+
+
+/*boutons*/
+.actions {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-top: 40px;
+}

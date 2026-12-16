@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<!-- Mise en place du layout -->
+<html data-th-replace="~{layouts/layout :: layout-projet(titrePage=~{:: title},
+                                                         contenuPage=~{:: .center-main},
+                                                         ressourcesSupp=~{:: link},
+                                                         profilEntete='connecté')}" lang="fr"
+      xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Modifier mot de passe</title>
+    <link href="/css/general.css" rel="stylesheet">
+    <link href="/css/header.css" rel="stylesheet">
+    <link href="/css/modif_mdp.css" rel="stylesheet">
+</head>
+
+<body>
+<main class="center-main">
+    <h1 class="page-title">Modifier mon mot de passe</h1>
+
+    <form action="#" method="post">
+        <div class="champs champs--une-colonne">
+            <div class="champ">
+                <label for="motDePasseActuel">Mot de passe actuel (*) :</label>
+                <input type="password" id="motDePasseActuel" name="motDePasseActuel" required>
+            </div>
+            <div class="champ">
+                <label for="nouveauMotDePasse">Nouveau mot de passe (*) :</label>
+                <input type="password" id="nouveauMotDePasse" name="nouveauMotDePasse" required>
+            </div>
+            <div class="champ">
+                <label for="confirmation">Confirmation (*) :</label>
+                <input type="password" id="confirmation" name="confirmation" required>
+            </div>
+        </div>
+
+        <div class="actions">
+            <button type="submit" class="btn">Modifier</button>
+            <a href="mon-profil.html" class="btn">Annuler</a>
+        </div>
+    </form>
+</main>
+</body>
+</html>

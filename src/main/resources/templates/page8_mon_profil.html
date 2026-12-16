@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<!-- Mise en place du layout -->
+<html data-th-replace="~{layouts/layout :: layout-projet(titrePage=~{:: title},
+                                                         contenuPage=~{:: .center-main},
+                                                         ressourcesSupp=~{:: link},
+                                                         profilEntete='connecté')}" lang="fr"
+      xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Mon profil </title>
+    <link rel="stylesheet" href="/css/general.css">
+    <link rel="stylesheet" href="/css/header.css">
+    <link rel="stylesheet" href="/css/mon_profil.css">
+</head>
+
+
+<body>
+<main class="center-main">
+    <h1 class="page-title">Mon profil</h1>
+
+    <form action="#" method="post">
+        <div class="champs">
+            <div class="champ">
+                <span class="libelle">Pseudo :</span>
+                <span>coach_toto</span>
+            </div>
+            <div class="champ">
+                <label for="nom">Nom (*) :</label>
+                <input type="text" id="nom" name="nom" value="Toto" required>
+            </div>
+            <div class="champ">
+                <label for="prenom">Prénom (*) :</label>
+                <input type="text" id="prenom" name="prenom" value="Eni" required>
+            </div>
+            <div class="champ">
+                <label for="email">Email (*) :</label>
+                <input type="email" id="email" name="email" value="toto@campus-eni.fr" required>
+            </div>
+            <div class="champ">
+                <label for="telephone">Téléphone :</label>
+                <input type="tel" id="telephone" name="telephone" value="XXXXX98XXX">
+            </div>
+
+            <div class="champ">
+                <label for="rue">Adresse (*) :</label>
+                <input type="text" id="rue" name="rue" value="3 rue Mickaël Faraday" required>
+                <input type="text" id="codePostal" name="codePostal" value="44800" aria-label="Code postal" required>
+                <input type="text" id="ville" name="ville" value="SAINT HERBLAIN" aria-label="Ville" required>
+            </div>
+
+            <div class="champ">
+                <span class="libelle">Mon crédit :</span>
+                <span>12 point(s)</span>
+            </div>
+        </div>
+
+        <div class="actions">
+            <button type="submit" class="btn">Modifier</button>
+            <a href="page9_modif_mdp" class="btn">Modifier mot de passe</a>
+            <button type="submit" form="form-suppression" class="btn">Supprimer mon compte</button>
+            <a href="page8_mon_profil.html_mdp" class="btn">Annuler</a>
+        </div>
+    </form>
+
+    <form id="form-suppression" action="#" method="post"></form>
+</main>
+
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<!-- Mise en place du layout -->
+<html data-th-replace="~{layouts/layout :: layout-projet(titrePage=~{:: title},
+                                                         contenuPage=~{:: .center-main},
+                                                         ressourcesSupp=~{:: link},
+                                                         profilEntete='connecté')}" lang="fr"
+      xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Nouvelle vente</title>
+    <link rel="stylesheet" href="/css/general.css">
+    <link rel="stylesheet" href="/css/header.css">
+    <link rel="stylesheet" href="/css/new_vente.css">
+</head>
+
+
+<body>
+<main class="center-main">
+    <h1 class="page-title">Nouvelle vente</h1>
+
+    <form action="#" method="post">
+        <div class="champs">
+            <div class="champ">
+                <label for="article">Article (*) :</label>
+                <input type="text" id="article" name="article" value="Fauteuil" required>
+            </div>
+            <div class="champ">
+                <label for="miseAPrix">Mise à prix (*) :</label>
+                <input type="number" id="miseAPrix" name="miseAPrix" value="3" min="1" required>
+            </div>
+            <div class="champ">
+                <label for="categorie">Catégorie (*) :</label>
+                <select id="categorie" name="categorie" required>
+                    <option value="ameublement" selected>Ameublement</option>
+                    <option value="informatique">Informatique</option>
+                    <option value="sport-loisirs">Sport&amp;Loisirs</option>
+                    <option value="vetements">Vêtements</option>
+                </select>
+            </div>
+            <div class="champ">
+                <label for="debutEnchere">Début de l'enchère (*) :</label>
+                <input type="date" id="debutEnchere" name="debutEnchere" required>
+            </div>
+            <div class="champ">
+                <label for="description">Description (*) :</label>
+                <textarea id="description" name="description" rows="4" required>Fauteuil en cuir rouge</textarea>
+            </div>
+            <div class="champ">
+                <label for="finEnchere">Fin de l'enchère (*) :</label>
+                <input type="date" id="finEnchere" name="finEnchere" required>
+            </div>
+            <div class="champ champ--large">
+                <label for="retrait">Retrait (*) :</label>
+                <select id="retrait" name="retrait" required>
+                    <option value="1" selected>3 rue Mickaël Faraday 44800 SAINT HERBLAIN</option>
+                    <option value="2">2B rue Benjamin Franklin 44800 SAINT HERBLAIN</option>
+                    <option value="3">8 rue Léo Lagrange 35131 CHARTRES DE BRETAGNE</option>
+                    <option value="4">2 rue Georges Perros 29000 QUIMPER</option>
+                    <option value="5">19 avenue Léo Lagrange 79000 NIORT</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="actions">
+            <button type="submit" class="btn">Suivant</button>
+            <button type="submit" form="form-annulation" class="btn">Annuler la vente</button>
+            <a href="index.html" class="btn">Annuler</a>
+        </div>
+    </form>
+
+    <form id="form-annulation" action="#" method="post"></form>
+</main>
+</body>
+</html>
