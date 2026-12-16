@@ -1,0 +1,54 @@
+/* PAGE D'INSCRIPTION ===================================================== */
+.form-profil {
+    max-width: 850px;
+    margin: 40px auto;
+}
+
+.grille {
+    display: grid;
+    grid-template-columns: auto 1fr auto 1fr;  /* label | champ | label | champ */
+    gap: 20px 30px;
+    align-items: center;
+}
+
+.grille input {
+    width: 100%;
+    padding: 6px;
+    border: 2px solid #222;
+}
+
+.grille .nouvelle-ligne {
+    grid-column: 1;               /* force "Adresse" à démarrer une nouvelle ligne */
+}
+
+.adresse {
+    grid-column: 2 / 5;           /* les 3 champs d'adresse occupent toute la largeur */
+    display: flex;
+    gap: 30px;
+}
+
+.adresse input {
+    flex: 1;
+    min-width: 0;
+}
+
+.profil-boutons {
+    display: flex;
+    justify-content: center;
+    gap: 150px;
+    margin-top: 40px;
+}
+
+.profil-boutons .btn {
+    width: 150px;
+    padding: 12px;
+}
+
+/* RESPONSIVE -------------------------------------*/
+@media (max-width: 700px) {
+    .grille { grid-template-columns: 1fr; }
+    .grille .nouvelle-ligne,
+    .adresse { grid-column: auto; }
+    .adresse { flex-direction: column; gap: 10px; }
+    .profil-boutons { gap: 20px; }
+}

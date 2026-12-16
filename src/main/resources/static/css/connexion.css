@@ -1,0 +1,41 @@
+/* PAGE DE CONNEXION ====================================================== */
+.connexion {
+    max-width: 300px;
+    margin: 60px auto;
+}
+
+.connexion .champ {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    font-size: 0.9rem;
+}
+
+.connexion input {
+    width: 160px;
+    padding: 5px;
+    border: 2px solid #222;
+}
+
+.connexion-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin: 30px 0 40px;
+}
+
+.connexion-actions .btn {
+    width: auto;
+    padding: 12px 15px;
+}
+
+.connexion-actions a {
+    color: #1a5fb4;
+    font-size: 0.85rem;
+}
+
+.btn-creer {
+    width: 100%;
+    padding: 12px;
+}

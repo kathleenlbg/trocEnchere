@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<!-- Mise en place du layout -->
+<html xmlns:th="http://www.thymeleaf.org" data-th-replace="~{layouts/layout :: layout-projet(titrePage=~{:: title},
+                                                         contenuPage=~{:: .center-main},
+                                                         ressourcesSupp=~{:: link},
+                                                         profilEntete='')}"
+      lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Accueil</title>
+    <link rel="stylesheet" href="/css/profil.css">
+</head>
+
+<body>
+
+<main class="center-main">
+    <h1 class="page-title">coach_toto</h1>
+
+    <div class="profil">
+        <div class="profil-infos">
+            <span>Prénom :</span>
+            <span>Thomas</span>
+
+            <span>Nom :</span>
+            <span>Dupont</span>
+
+            <span>Email :</span>
+            <span>coach.toto@mail.com</span>
+
+            <span>Téléphone :</span>
+            <span>06 12 34 56 78</span>
+        </div>
+
+        <a href="#" class="btn btn-modifier">Modifier</a>
+    </div>
+</main>
+
+</body>
+</html>

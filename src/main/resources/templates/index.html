@@ -2,13 +2,13 @@
 <!-- Mise en place du layout -->
 <html xmlns:th="http://www.thymeleaf.org" data-th-replace="~{layouts/layout :: layout-projet(titrePage=~{:: title},
                                                          contenuPage=~{:: .center-main},
-                                                         ressourcesSupp=~{},
+                                                         ressourcesSupp=~{:: link},
                                                          profilEntete='visiteur')}"
       lang="fr">
 <head>
     <meta charset="UTF-8">
     <title>Accueil</title>
-    <link rel="stylesheet" href="/css/kat.css">
+    <link rel="stylesheet" href="/css/index.css">
 </head>
 
 <body>
@@ -50,7 +50,7 @@
 
         <article class="carte-enchere">
             <div class="carte-image">
-                <img src="images/no-image.png" alt="Image de l'article">
+                <img src="/images/no-image.png" alt="Image de l'article">
             </div>
             <div class="carte-infos">
                 <h3><a href="#">Disque Dur</a></h3>
@@ -62,7 +62,7 @@
 
         <article class="carte-enchere">
             <div class="carte-image">
-                <img src="images/no-image.png" alt="Image de l'article">
+                <img src="/images/no-image.png" alt="Image de l'article">
             </div>
             <div class="carte-infos">
                 <h3><a href="#">Baskets blanches (femme)</a></h3>
@@ -74,7 +74,7 @@
 
         <article class="carte-enchere">
             <div class="carte-image">
-                <img src="images/no-image.png" alt="Image de l'article">
+                <img src="/images/no-image.png" alt="Image de l'article">
             </div>
             <div class="carte-infos">
                 <h3><a href="#">Combinaison Spider-Man</a></h3>
@@ -86,7 +86,7 @@
 
         <article class="carte-enchere">
             <div class="carte-image">
-                <img src="images/no-image.png" alt="Image de l'article">
+                <img src="/images/no-image.png" alt="Image de l'article">
             </div>
             <div class="carte-infos">
                 <h3><a href="#">Paire de chaussettes</a></h3>
