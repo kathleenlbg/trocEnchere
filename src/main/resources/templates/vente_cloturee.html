@@ -7,21 +7,21 @@
       xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Détail d'une vente (acheteur)</title>
+    <title>Vente clôturée</title>
     <link rel="stylesheet" href="/css/general.css">
     <link rel="stylesheet" href="/css/header.css">
-    <link rel="stylesheet" href="/css/detail_vente_en_cours.css">
 </head>
+
 
 <body>
 <main class="center-main">
-    <h1 class="page-title">Détail d'une vente</h1>
+    <h1 class="page-title"><a href="edit_profil.html">coach_titi</a> a remporté la vente</h1>
 
     <div class="detail">
         <dl>
             <div>
                 <dt>Article :</dt>
-                <dd>Combinaison Spider-Man</dd>
+                <dd>Chaise</dd>
             </div>
             <div>
                 <dt>Mise à prix :</dt>
@@ -29,11 +29,11 @@
             </div>
             <div>
                 <dt>Catégorie :</dt>
-                <dd>Vêtements</dd>
+                <dd>Ameublement</dd>
             </div>
             <div>
                 <dt>Meilleure offre :</dt>
-                <dd>8 point(s) par chausse_pieds</dd>
+                <dd>2 point(s) par coach_titi</dd>
             </div>
             <div>
                 <dt>Description :</dt>
@@ -41,26 +41,31 @@
             </div>
             <div>
                 <dt>Fin de l'enchère :</dt>
-                <dd>12/06/202X</dd>
+                <dd>21/04/202X</dd>
             </div>
             <div class="ligne--large">
                 <dt>Retrait :</dt>
-                <dd>Adresse de retrait</dd>
+                <dd>2B rue Benjamin Franklin 44800 SAINT HERBLAIN</dd>
             </div>
             <div class="ligne--large">
                 <dt>Vendeur :</dt>
-                <dd><a href="profil.html">venom</a></dd>
+                <dd>coach_toto</dd>
+            </div>
+            <div class="ligne--large">
+                <dt>Téléphone :</dt>
+                <dd>Numéro du vendeur</dd>
             </div>
         </dl>
 
-        <img src="images/article.jpg" alt="Photo de l'article : Combinaison Spider-Man">
+        <img src="images/article.jpg" alt="Photo de l'article : Chaise">
     </div>
 
-    <form action="#" method="post" class="enchere">
-        <label for="montant">Mon enchère :</label>
-        <input type="number" id="montant" name="montant" value="9" min="9" max="12" required>
-        <button type="submit" class="btn">Enchérir</button>
-    </form>
+    <div class="actions">
+        <form action="#" method="post">
+            <button type="submit" class="btn">Retrait effectué</button>
+        </form>
+        <a href="index.html" class="btn">Retour</a>
+    </div>
 </main>
 </body>
 </html>
