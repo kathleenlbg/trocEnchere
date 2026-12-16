@@ -1,0 +1,32 @@
+/*forumaire global de la apge*/
+.champs {
+    max-width: 1000px;
+    margin: 30px auto 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    row-gap: 20px;
+    column-gap: 40px;
+}
+
+/*ligne du formulaire*/
+.champ {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/*espace entre les les libellés*/
+.champ label,
+.champ .libelle {
+    width: 130px;
+    flex-shrink: 0;
+    text-align: right;
+}
+
+input {
+    width: 100%;
+    padding: 5px;
+    border: 2px solid #222;
+}
+
+

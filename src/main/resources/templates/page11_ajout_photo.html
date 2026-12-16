@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<!-- Mise en place du layout -->
+<html data-th-replace="~{layouts/layout :: layout-projet(titrePage=~{:: title},
+                                                         contenuPage=~{:: .center-main},
+                                                         ressourcesSupp=~{:: link},
+                                                         profilEntete='connecté')}" lang="fr"
+      xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Ajout photo</title>
+    <link rel="stylesheet" href="/css/general.css">
+    <link rel="stylesheet" href="/css/header.css">
+    <link rel="stylesheet" href="/css/ajout_photo.css">
+</head>
+
+
+<body>
+<main class="center-main">
+    <h1 class="page-title">Ajouter une photo</h1>
+
+    <form action="#" method="post" enctype="multipart/form-data">
+        <div class="photo">
+            <label for="photo">Photo de l'article :</label>
+            <input type="file" id="photo" name="photo" accept="image/*">
+            <img id="apercu" class="apercu" src="images/aucune-photo.png" alt="Aperçu de la photo sélectionnée">
+        </div>
+
+        <div class="actions">
+            <button type="submit" class="btn">Enregistrer la photo</button>
+            <a href="index.html" class="btn">Annuler</a>
+        </div>
+    </form>
+</main>
+</body>
+</html>

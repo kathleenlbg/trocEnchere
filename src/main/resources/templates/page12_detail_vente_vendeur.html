@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<!-- Mise en place du layout -->
+<html data-th-replace="~{layouts/layout :: layout-projet(titrePage=~{:: title},
+                                                         contenuPage=~{:: .center-main},
+                                                         ressourcesSupp=~{:: link},
+                                                         profilEntete='connecté')}" lang="fr"
+      xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Détail d'une vente (vendeur)</title>
+    <link rel="stylesheet" href="/css/general.css">
+    <link rel="stylesheet" href="/css/header.css">
+    <link rel="stylesheet" href="/css/detail_vente_vendeur.css">
+</head>
+
+
+<body>
+<main class="center-main">
+    <h1 class="page-title">Détail d'une vente</h1>
+
+    <div class="detail">
+        <dl>
+            <div>
+                <dt>Article :</dt>
+                <dd>Disque Dur</dd>
+            </div>
+            <div>
+                <dt>Mise à prix :</dt>
+                <dd>1 point(s)</dd>
+            </div>
+            <div>
+                <dt>Catégorie :</dt>
+                <dd>Informatique</dd>
+            </div>
+            <div>
+                <dt>Meilleure offre :</dt>
+                <dd>1 point(s)</dd>
+            </div>
+            <div>
+                <dt>Description :</dt>
+                <dd>Description de l'article</dd>
+            </div>
+            <div>
+                <dt>Fin de l'enchère :</dt>
+                <dd>01/06/202X</dd>
+            </div>
+            <div class="ligne--large">
+                <dt>Retrait :</dt>
+                <dd>3 rue Mickaël Faraday 44800 SAINT HERBLAIN</dd>
+            </div>
+            <div class="ligne--large">
+                <dt>Vendeur :</dt>
+                <dd>coach_toto</dd>
+            </div>
+        </dl>
+
+        <img class=image src="" alt="Photo de l'article : Disque Dur">
+    </div>
+
+    <div class="actions">
+        <a href="index.html" class="btn">Retour</a>
+    </div>
+</main>
+</body>
+</html>
