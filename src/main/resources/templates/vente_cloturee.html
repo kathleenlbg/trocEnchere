@@ -61,10 +61,10 @@
     </div>
 
     <div class="actions">
-        <form action="#" method="post">
+        <form th:action="@{/index_logged}" method="post">
             <button type="submit" class="btn">Retrait effectué</button>
         </form>
-        <a href="index.html" class="btn">Retour</a>
+        <a th:href="@{/index_logged}" class="btn">Retour</a>
     </div>
 </main>
 </body>

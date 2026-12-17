@@ -18,7 +18,7 @@
 <main class="center-main">
     <h1 class="page-title">Ajouter une photo</h1>
 
-    <form action="#" method="post" enctype="multipart/form-data">
+    <form th:action="@{/new_photo}" method="post" enctype="multipart/form-data">
         <div class="photo">
             <label for="photo">Photo de l'article :</label>
             <input type="file" id="photo" name="photo" accept="image/*">
@@ -27,7 +27,7 @@
 
         <div class="actions">
             <button type="submit" class="btn">Enregistrer la photo</button>
-            <a href="index.html" class="btn">Annuler</a>
+            <a th:href="@{/index_logged}" class="btn">Annuler</a>
         </div>
     </form>
 </main>
