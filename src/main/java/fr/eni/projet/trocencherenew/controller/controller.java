@@ -21,11 +21,6 @@ public class controller {
         return "connexion";
     }
 
-    @GetMapping("/inscription")
-    public String afficherInscription() {
-        return "inscription";
-    }
-
     @GetMapping("/mon_profil")
     public String afficherMonProfil() {
         return "mon_profil";

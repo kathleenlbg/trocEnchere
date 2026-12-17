@@ -1,0 +1,49 @@
+package fr.eni.projet.trocencherenew.controller;
+
+import fr.eni.projet.trocencherenew.bll.UtilisateurService;
+import fr.eni.projet.trocencherenew.bo.Adresse;
+import fr.eni.projet.trocencherenew.bo.Utilisateur;
+import fr.eni.projet.trocencherenew.exceptions.BusinessException;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
+import org.springframework.validation.ObjectError;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PostMapping;
+
+@Controller
+public class UtilisateurController {
+
+    // Injection du service
+    private final UtilisateurService utilisateurService;
+
+    public UtilisateurController(UtilisateurService utilisateurService) {
+        this.utilisateurService = utilisateurService;
+    }
+
+    // Affichage du formulaire d'inscription
+    @GetMapping("/inscription")
+    public String afficherInscription(Model model) {
+        Utilisateur utilisateur = new Utilisateur();
+        utilisateur.setAdresse(new Adresse());
+        model.addAttribute("utilisateur", utilisateur);
+        return "inscription";
+    }
+
+    // Traitement du formulaire d'inscription
+    @PostMapping("/inscription")
+    public String inscrire(@ModelAttribute("utilisateur") Utilisateur utilisateur,
+                           BindingResult bindingResult) {
+        try {
+            utilisateurService.inscrire(utilisateur);
+            return "redirect:/connexion";
+        } catch (BusinessException e) {
+            e.getClefsExternalisations().forEach(clef -> {
+                ObjectError error = new ObjectError("globalError", clef);
+                bindingResult.addError(error);
+            });
+            return "inscription";
+        }
+    }
+}

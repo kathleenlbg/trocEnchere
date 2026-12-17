@@ -7,7 +7,7 @@
       lang="fr">
 <head>
     <meta charset="UTF-8">
-    <title>Accueil</title>
+    <title>Inscription</title>
     <link rel="stylesheet" href="/css/inscription.css">
 </head>
 
@@ -16,32 +16,32 @@
 <main class="center-main">
     <h1 class="page-title">Nouveau Profil</h1>
 
-    <form class="form-profil" action="#" method="post">
+    <form class="form-profil" th:action="@{/inscription}" th:object="${utilisateur}" action="#" method="post">
         <div class="grille">
             <label for="pseudo">Pseudo (*) :</label>
-            <input type="text" id="pseudo" name="pseudo" required>
+            <input type="text" id="pseudo" th:field="*{pseudo}" required>
 
             <label for="nom">Nom (*) :</label>
-            <input type="text" id="nom" name="nom" required>
+            <input type="text" id="nom" th:field="*{nom}" required>
 
             <label for="prenom">Prénom (*) :</label>
-            <input type="text" id="prenom" name="prenom" required>
+            <input type="text" id="prenom" th:field="*{prenom}" required>
 
             <label for="email">Email (*) :</label>
-            <input type="email" id="email" name="email" required>
+            <input type="email" id="email" th:field="*{email}" required>
 
             <label for="telephone">Téléphone :</label>
-            <input type="tel" id="telephone" name="telephone">
+            <input type="tel" id="telephone" th:field="*{telephone}">
 
             <label for="rue" class="nouvelle-ligne">Adresse (*) :</label>
             <div class="adresse">
-                <input type="text" id="rue" name="rue" placeholder="Rue" required>
-                <input type="text" name="codePostal" placeholder="Code Postal" required>
-                <input type="text" name="ville" placeholder="Ville" required>
+                <input type="text" id="rue" th:field="*{adresse.rue}" placeholder="Rue" required>
+                <input type="text" th:field="*{adresse.codePostal}" placeholder="Code Postal" required>
+                <input type="text" th:field="*{adresse.ville}" placeholder="Ville" required>
             </div>
 
             <label for="motDePasse">Mot de passe (*) :</label>
-            <input type="password" id="motDePasse" name="motDePasse" required>
+            <input type="password" id="motDePasse" th:field="*{motDePasse}" required>
 
             <label for="confirmation">Confirmation (*) :</label>
             <input type="password" id="confirmation" name="confirmation" required>
@@ -49,7 +49,7 @@
 
         <div class="profil-boutons">
             <button type="submit" class="btn">Créer</button>
-            <a href="#" th:href="@{/}" class="btn">Annuler</a>
+            <a href="#" th:href="@{/index}" class="btn">Annuler</a>
         </div>
     </form>
 </main>

@@ -1,0 +1,8 @@
+package fr.eni.projet.trocencherenew.bll;
+
+import fr.eni.projet.trocencherenew.bo.Utilisateur;
+
+public interface UtilisateurService {
+
+    void inscrire(Utilisateur utilisateur);
+}
