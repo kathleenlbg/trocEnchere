@@ -14,7 +14,7 @@ change selon la page consultée
 
     <nav>
         <!-- header de base pour l'ensemble des pages (a minima onglet accueil))-->
-        <a th:href="@{/index}">Accueil</a>
+        <a href="#" th:href="@{/index}">Accueil</a>
 
         <!-- header pour un visiteur non connecté (rajout de l'onglet "S'inscrire - Se connecter")-->
         <!-- # = en attendant l'adresse des pages-->
@@ -22,9 +22,9 @@ change selon la page consultée
 
         <!-- header pour un visteur connecté (rajout des 3 onglets "vendre un article", "Mon profil", "Se déconnecter")-->
         <span data-th-if="${mode == 'connecté'}">
-          <a th:href="@{/new_vente}"> Vendre un article </a>
-          <a th:href="@{/mon_profil}"> Mon profil </a>
-          <a th:href="@{/logout}"> Se déconnecter </a>
+          <a href="#" th:href="@{/new_vente}"> Vendre un article </a>
+          <a href="#" th:href="@{/mon_profil}"> Mon profil </a>
+          <a href="#" th:href="@{/index}"> Se déconnecter </a>
         </span>
     </nav>
     <div class="infos-session">
