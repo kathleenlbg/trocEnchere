@@ -9,4 +9,7 @@ public interface UtilisateurDAO {
     boolean pseudoExiste(String pseudo);
 
     boolean emailExiste(String email);
+
+    Utilisateur readByPseudo(String pseudo);
+
 }
