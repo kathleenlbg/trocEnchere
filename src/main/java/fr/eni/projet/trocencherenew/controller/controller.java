@@ -16,16 +16,18 @@ public class controller {
     public String afficherConnexion() {
         return "connexion";
     }
+
     //méthode MAJ appellée via UtilisateurController
     //@GetMapping("/mon_profil")
     //public String afficherMonProfil() {
         //return "mon_profil";
 
+    //méthode MAJ appellée via UtilisateurController
+    //@GetMapping("/vendeur_profil")
+    //public String afficherVendeurProfil() {
+    //return "vendeur_profil";
 
-    @GetMapping("/vendeur_profil")
-    public String afficherVendeurProfil() {
-        return "vendeur_profil";
-    }
+
     //méthode MAJ appellée via UtilisateurController
     //@GetMapping("/edit_profil")
    // public String afficherEditProfil() {

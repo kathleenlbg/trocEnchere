@@ -7,31 +7,31 @@
       lang="fr">
 <head>
     <meta charset="UTF-8">
-    <title>Accueil</title>
+    <title>Profil Vendeur</title>
     <link rel="stylesheet" href="/css/profil.css">
 </head>
 
 <body>
 
 <main class="center-main">
-    <h1 class="page-title">venom</h1>
+    <h1 class="page-title" data-th-text="${vendeur.pseudo}">venom</h1>
 
     <div class="profil">
         <div class="profil-infos">
             <span>Prénom :</span>
-            <span>Thomas</span>
+            <span data-th-text="${vendeur.prenom}">Thomas</span>
 
             <span>Nom :</span>
-            <span>Dupont</span>
+            <span data-th-text="${vendeur.nom}">Dupont</span>
 
             <span>Email :</span>
-            <span>coach.toto@mail.com</span>
+            <span data-th-text="${vendeur.email}">coach.toto@mail.com</span>
 
             <span>Téléphone :</span>
-            <span>06 12 34 56 78</span>
+            <span data-th-text="${vendeur.telephone}">06 12 34 56 78</span>
         </div>
 
-        <a data-th-href="@{index_logged}" class="btn btn-modifier">Retour</a>
+        <a data-th-href="@{/index_logged}" class="btn btn-modifier">Retour</a>
     </div>
 </main>
 
