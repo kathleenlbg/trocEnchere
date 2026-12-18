@@ -12,20 +12,23 @@ import javax.sql.DataSource;
 @Configuration
 public class SecurityConfig {
 
-    /*@Bean
+    @Bean
     /**
      * Récupération des utilisateurs de l'application via la base de données
      */
-    /*UserDetailsManager userDetailsManager (DataSource datsource){
-        JdbcUserDetailsManager jdbcUserDetailsManager = new JdbcUserDetailsManager(datsource);
-        jdbcUserDetailsManager.setUsersByUsernameQuery("SELECT pseudo, mot_de_passse, 1 from UTILISATEURS WHERE pseudo = ? ");
-        jdbcUserDetailsManager.setAuthoritiesByUsernameQuery("SELECT UTILISATEURS.pseudo, ROLES.role, FROM UTILSATEURS " +
-                                                            "+ INNER JOIN ROLES roles ON UTILISATEUR=ROLES.IS_ADMIN +" +
-                                                            " WHERE UTILISATEURS.pseudo = ?");
+    UserDetailsManager userDetailsManager(DataSource datasource) {
+        JdbcUserDetailsManager jdbcUserDetailsManager = new JdbcUserDetailsManager(datasource);
+
+        jdbcUserDetailsManager.setUsersByUsernameQuery("SELECT pseudo, mot_de_passe, 1 FROM UTILISATEURS WHERE pseudo = ?");
+
+        jdbcUserDetailsManager.setAuthoritiesByUsernameQuery(
+                "SELECT UTILISATEURS.pseudo, ROLES.ROLE FROM UTILISATEURS " +
+                        "INNER JOIN ROLES ON UTILISATEURS.administrateur = ROLES.IS_ADMIN " +
+                        "WHERE UTILISATEURS.pseudo = ?");
 
         return jdbcUserDetailsManager;
 
-    }*/
+    }
 
     /**
      * Restriction des URLs selon la connexion utilisateur

@@ -7,11 +7,6 @@ import org.springframework.web.bind.annotation.PostMapping;
 @Controller
 public class controller {
 
-    @GetMapping("/index")
-    public String afficherIndex() {
-        return "index";
-    }
-
     @GetMapping("/index_logged")
     public String afficherIndexLogged() {
         return "index_logged";
