@@ -22,37 +22,42 @@
         <div class="champs">
             <div class="champ">
                 <span class="libelle">Pseudo :</span>
-                <span>coach_toto</span>
+                <span class="valeur" data-th-text="${utilisateur.pseudo}"></span>
             </div>
             <div class="champ">
                 <label for="nom">Nom (*) :</label>
-                <input type="text" id="nom" name="nom" value="Toto" required>
+                <input type="text" id="nom" name="nom" data-th-value="${utilisateur.nom}" required>
             </div>
             <div class="champ">
                 <label for="prenom">Prénom (*) :</label>
-                <input type="text" id="prenom" name="prenom" value="Eni" required>
+                <input type="text" id="prenom" name="prenom" data-th-value="${utilisateur.prenom}" required>
             </div>
             <div class="champ">
                 <label for="email">Email (*) :</label>
-                <input type="email" id="email" name="email" value="toto@campus-eni.fr" required>
+                <input type="email" id="email" name="email" data-th-value="${utilisateur.email}" required>
             </div>
             <div class="champ">
                 <label for="telephone">Téléphone :</label>
-                <input type="tel" id="telephone" name="telephone" value="XXXXX98XXX">
+                <input type="tel" id="telephone" name="telephone" data-th-value="${utilisateur.telephone}">
             </div>
 
-            <div class="champ">
+            <div class="champ champ-adresse">
                 <label for="rue">Adresse (*) :</label>
-                <input type="text" id="rue" name="rue" value="3 rue Mickaël Faraday" required>
-                <input type="text" id="codePostal" name="codePostal" value="44800" aria-label="Code postal" required>
-                <input type="text" id="ville" name="ville" value="SAINT HERBLAIN" aria-label="Ville" required>
+                <div class="adresse">
+                <input type="text" id="rue" name="rue" data-th-value="${utilisateur.adresse.rue}" required>
+                <input type="text" id="codePostal" name="codePostal" data-th-value="${utilisateur.adresse.codePostal}" aria-label="Code postal" required>
+                <input type="text" id="ville" name="ville" data-th-value="${utilisateur.adresse.ville}" aria-label="Ville" required>
+                </div>
             </div>
+
 
             <div class="champ">
                 <span class="libelle">Mon crédit :</span>
-                <span>12 point(s)</span>
+                <span data-th-text="${utilisateur.credit}">12 point(s)</span> point(s)
             </div>
+
         </div>
+
 
         <div class="actions">
             <button type="submit" class="btn">Modifier</button>

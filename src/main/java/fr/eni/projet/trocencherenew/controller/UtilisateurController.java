@@ -12,6 +12,8 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 
+import java.security.Principal;
+
 @Controller
 public class UtilisateurController {
 
@@ -46,4 +48,19 @@ public class UtilisateurController {
             return "inscription";
         }
     }
+
+    @GetMapping("/mon_profil")
+    public String afficherUtilisateur(Model model, Principal principal){
+       Utilisateur u = utilisateurService.readByPseudo(principal.getName());
+       model.addAttribute("utilisateur", u);
+       return "mon_profil";
+    }
+
+    @GetMapping("/edit_profil")
+    public String afficherUtilisateurAvecAdresse(Model model, Principal principal){
+        Utilisateur u = utilisateurService.readByPseudo(principal.getName());
+        model.addAttribute("utilisateur", u);
+        return "/edit_profil";
+    }
+
 }
