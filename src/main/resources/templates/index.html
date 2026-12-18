@@ -38,7 +38,7 @@
 
         <div class="filtres-boutons">
             <button type="submit" class="btn">Rechercher</button>
-            <button type="reset" class="btn">Annuler</button>
+            <a href="#" th:href="@{/index}" class="btn">Annuler</a>
         </div>
     </form>
 
@@ -50,10 +50,10 @@
                 <img src="/images/no-image.png" alt="Image de l'article">
             </div>
             <div class="carte-infos">
-                <h3><a href="#" th:text="${article.nom}"></a></h3>
+                <h3><a th:href="@{/detail_vente/{idArticle}(idArticle=${article.id})}" th:text="${article.nom}"></a></h3>
                 <p th:text="|Prix : ${article.prixVente > 0 ? article.prixVente : article.prixInitial}|"></p>
                 <p th:text="|Fin de l'enchère : ${#temporals.format(article.dateFinEncheres, 'dd/MM/yyyy')}|"></p>
-                <p th:text="|Vendeur : ${article.vendeur.pseudo}|"></p>
+                <p>Vendeur : <a th:href="@{/vendeur_profil/{vendeur}(vendeur=${article.vendeur.pseudo})}" th:text="${article.vendeur.pseudo}"></a></p>
             </div>
         </article>
 
