@@ -5,10 +5,13 @@ import fr.eni.projet.trocencherenew.dal.AdresseDAO;
 import fr.eni.projet.trocencherenew.dal.UtilisateurDAO;
 import fr.eni.projet.trocencherenew.exceptions.BusinessCode;
 import fr.eni.projet.trocencherenew.exceptions.BusinessException;
+import org.springframework.dao.DataAccessException;
 import org.springframework.security.crypto.factory.PasswordEncoderFactories;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.zip.DataFormatException;
 
 @Service
 public class UtilisateurServiceImpl implements UtilisateurService{
@@ -74,5 +77,11 @@ public class UtilisateurServiceImpl implements UtilisateurService{
             return false;
         }
         return true;
+    }
+
+    @Override
+    public Utilisateur readByPseudo(String pseudo){
+        Utilisateur u = utilisateurDAO.readByPseudo(pseudo);
+        return u;
     }
 }

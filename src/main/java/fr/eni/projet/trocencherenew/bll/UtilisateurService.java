@@ -5,4 +5,6 @@ import fr.eni.projet.trocencherenew.bo.Utilisateur;
 public interface UtilisateurService {
 
     void inscrire(Utilisateur utilisateur);
+
+    Utilisateur readByPseudo(String pseudo);
 }

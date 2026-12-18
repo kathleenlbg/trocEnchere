@@ -16,15 +16,15 @@
 <main class="center-main">
     <div class="connexion">
 
-        <form action="#" method="post">
+        <form data-th-action="@{/connexion}" method="post">
             <div class="champ">
                 <label for="identifiant">Identifiant :</label>
-                <input type="text" id="identifiant" name="identifiant" required>
+                <input type="text" id="identifiant" name="username" required>
             </div>
 
             <div class="champ">
                 <label for="motDePasse">Mot de passe :</label>
-                <input type="password" id="motDePasse" name="motDePasse" required>
+                <input type="password" id="motDePasse" name="password" required>
             </div>
 
             <div class="connexion-actions">

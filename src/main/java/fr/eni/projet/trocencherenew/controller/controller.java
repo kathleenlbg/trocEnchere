@@ -16,21 +16,21 @@ public class controller {
     public String afficherConnexion() {
         return "connexion";
     }
+    //méthode MAJ appellée via UtilisateurController
+    //@GetMapping("/mon_profil")
+    //public String afficherMonProfil() {
+        //return "mon_profil";
 
-    @GetMapping("/mon_profil")
-    public String afficherMonProfil() {
-        return "mon_profil";
-    }
 
     @GetMapping("/vendeur_profil")
     public String afficherVendeurProfil() {
         return "vendeur_profil";
     }
+    //méthode MAJ appellée via UtilisateurController
+    //@GetMapping("/edit_profil")
+   // public String afficherEditProfil() {
+       //return "edit_profil";
 
-    @GetMapping("/edit_profil")
-    public String afficherEditProfil() {
-        return "edit_profil";
-    }
 
     @GetMapping("/modif_mdp")
     public String afficherModifMdp() {

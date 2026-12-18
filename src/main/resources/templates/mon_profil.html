@@ -7,31 +7,31 @@
       lang="fr">
 <head>
     <meta charset="UTF-8">
-    <title>Accueil</title>
+    <title>Mon Profil</title>
     <link rel="stylesheet" href="/css/profil.css">
 </head>
 
 <body>
 
 <main class="center-main">
-    <h1 class="page-title">coach_toto</h1>
+    <h1 class="page-title" data-th-text="${utilisateur.pseudo}">coach_toto</h1>
 
     <div class="profil">
         <div class="profil-infos">
-            <span>Prénom :</span>
-            <span>Thomas</span>
+            <span >Prénom : </span>
+            <span data-th-text="${utilisateur.prenom}"></span>
 
             <span>Nom :</span>
-            <span>Dupont</span>
+            <span data-th-text="${utilisateur.nom}"></span>
 
             <span>Email :</span>
-            <span>coach.toto@mail.com</span>
+            <span data-th-text="${utilisateur.email}"></span>
 
             <span>Téléphone :</span>
-            <span>06 12 34 56 78</span>
+            <span data-th-text="${utilisateur.telephone}"></span>
         </div>
 
-        <a href="#" class="btn btn-modifier">Modifier</a>
+        <a th:href="@{/edit_profil}" class="btn btn-modifier">Modifier</a>
     </div>
 </main>
 
