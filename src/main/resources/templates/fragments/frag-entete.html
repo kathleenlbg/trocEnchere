@@ -32,7 +32,7 @@ change selon la page consultée
             <!-- fonctionnalité de thymeleaf qui permet de récupérer la date du jour et la formater comme on veut-->
             <span data-th-text="${#temporals.format(#temporals.createToday(), 'dd/MM/yyyy')}"></span>
         </p>
-        <p data-th-if="${mode =='connecté'}"> Participant : coach_toto</p>
+        <p data-th-if="${mode =='connecté'}" data-th-text="${pseudoConnecte}"> Participant : coach_toto</p>
     </div>
 
 </header>
