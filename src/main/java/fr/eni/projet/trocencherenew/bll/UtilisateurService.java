@@ -7,4 +7,6 @@ public interface UtilisateurService {
     void inscrire(Utilisateur utilisateur);
 
     Utilisateur readByPseudo(String pseudo);
+
+    void modifier(Utilisateur utilisateur);
 }

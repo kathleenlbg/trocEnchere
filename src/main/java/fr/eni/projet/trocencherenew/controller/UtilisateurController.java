@@ -71,4 +71,10 @@ public class UtilisateurController {
         return "vendeur_profil";
     }
 
+    @PostMapping("/edit_profil")
+    public String modifierProfil(@ModelAttribute("utilisateur") Utilisateur utilisateur, Principal principal) {
+        utilisateur.setPseudo(principal.getName());
+        utilisateurService.modifier(utilisateur);
+        return "redirect:/mon_profil";
+    }
 }

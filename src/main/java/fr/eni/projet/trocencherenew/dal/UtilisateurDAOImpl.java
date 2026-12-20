@@ -28,6 +28,9 @@ public class UtilisateurDAOImpl implements UtilisateurDAO {
             "FROM UTILISATEURS u inner join ADRESSES a ON u.no_adresse = a.no_adresse " +
             "WHERE u.pseudo= :pseudo";
 
+    private final String UPDATE = "UPDATE UTILISATEURS SET NOM = :nom, PRENOM = :prenom, EMAIL = :email, TELEPHONE = :telephone "
+            + "WHERE PSEUDO = :pseudo";
+
     @Autowired
     private NamedParameterJdbcTemplate jdbcTemplate;
 
@@ -95,5 +98,17 @@ public class UtilisateurDAOImpl implements UtilisateurDAO {
 
             return utilisateur;
         }
+    }
+
+    @Override
+    public void update(Utilisateur utilisateur) {
+        MapSqlParameterSource namedParameters = new MapSqlParameterSource();
+        namedParameters.addValue("nom", utilisateur.getNom());
+        namedParameters.addValue("prenom", utilisateur.getPrenom());
+        namedParameters.addValue("email", utilisateur.getEmail());
+        namedParameters.addValue("telephone", utilisateur.getTelephone());
+        namedParameters.addValue("pseudo", utilisateur.getPseudo());
+
+        jdbcTemplate.update(UPDATE, namedParameters);
     }
 }
