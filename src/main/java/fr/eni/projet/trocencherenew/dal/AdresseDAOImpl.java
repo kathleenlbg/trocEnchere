@@ -13,6 +13,8 @@ public class AdresseDAOImpl implements AdresseDAO {
 
     private final String INSERT ="INSERT INTO ADRESSES(RUE, CODE_POSTAL, VILLE, ADRESSE_ENI) "
                                 + " VALUES (:rue, :codePostal, :ville, :adresseEni)";
+    private  final String UPDATE ="UPDATE ADRESSES SET RUE = :rue, CODE_POSTAL =:codePostal, VILLE =:ville" +
+            " WHERE NO_ADRESSE =:noAdresse";
     @Autowired
     private NamedParameterJdbcTemplate jdbcTemplate;
 
@@ -32,5 +34,16 @@ public class AdresseDAOImpl implements AdresseDAO {
             //mise à jour de l'identifiant de l'adresse auto généré par la base
             adresse.setId(keyHolder.getKey().longValue());
         }
+    }
+
+    @Override
+    public void update(Adresse adresse) {
+        MapSqlParameterSource namedParameters = new MapSqlParameterSource();
+        namedParameters.addValue("rue", adresse.getRue());
+        namedParameters.addValue("codePostal", adresse.getCodePostal());
+        namedParameters.addValue("ville", adresse.getVille());
+        namedParameters.addValue("noAdresse", adresse.getId());
+
+        jdbcTemplate.update(UPDATE, namedParameters);
     }
 }

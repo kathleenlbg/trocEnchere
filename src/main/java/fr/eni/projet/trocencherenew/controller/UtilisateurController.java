@@ -11,6 +11,7 @@ import org.springframework.validation.ObjectError;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
 import java.security.Principal;
 
@@ -63,4 +64,17 @@ public class UtilisateurController {
         return "/edit_profil";
     }
 
+    @GetMapping("/vendeur_profil")
+    public String afficherProfilVendeur(Model model, @RequestParam("pseudo") String pseudo){
+        Utilisateur vendeur = utilisateurService.readByPseudo(pseudo);
+        model.addAttribute("vendeur", vendeur);
+        return "vendeur_profil";
+    }
+
+    @PostMapping("/edit_profil")
+    public String modifierProfil(@ModelAttribute("utilisateur") Utilisateur utilisateur, Principal principal) {
+        utilisateur.setPseudo(principal.getName());
+        utilisateurService.modifier(utilisateur);
+        return "redirect:/mon_profil";
+    }
 }
