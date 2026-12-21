@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
 import java.security.Principal;
 
@@ -69,6 +70,13 @@ public class UtilisateurController {
         Utilisateur v = utilisateurService.readByPseudo(principal.getName());
         model.addAttribute("vendeur", v);
         return "vendeur_profil";
+    }
+
+    @PostMapping("/edit_profil")
+    public String modifierProfil(@ModelAttribute("utilisateur") Utilisateur utilisateur, Principal principal) {
+        utilisateur.setPseudo(principal.getName());
+        utilisateurService.modifier(utilisateur);
+        return "redirect:/mon_profil";
     }
 
 }

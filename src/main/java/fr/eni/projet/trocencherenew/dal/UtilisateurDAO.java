@@ -12,4 +12,6 @@ public interface UtilisateurDAO {
 
     Utilisateur readByPseudo(String pseudo);
 
+    void update (Utilisateur utilisateur);
+
 }

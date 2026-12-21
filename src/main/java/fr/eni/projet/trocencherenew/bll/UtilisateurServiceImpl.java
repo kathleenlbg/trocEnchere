@@ -84,4 +84,21 @@ public class UtilisateurServiceImpl implements UtilisateurService{
         Utilisateur u = utilisateurDAO.readByPseudo(pseudo);
         return u;
     }
+
+    @Override
+    @Transactional
+    public void modifier(Utilisateur utilisateurModifie){
+        Utilisateur existant = utilisateurDAO.readByPseudo(utilisateurModifie.getPseudo());
+
+        existant.setNom(utilisateurModifie.getNom());
+        existant.setPrenom(utilisateurModifie.getPrenom());
+        existant.setEmail(utilisateurModifie.getEmail());
+        existant.setTelephone(utilisateurModifie.getTelephone());
+        existant.getAdresse().setRue(utilisateurModifie.getAdresse().getRue());
+        existant.getAdresse().setCodePostal(utilisateurModifie.getAdresse().getCodePostal());
+        existant.getAdresse().setVille(utilisateurModifie.getAdresse().getVille());
+
+        adresseDAO.update(existant.getAdresse());
+        utilisateurDAO.update(existant);
+    }
 }

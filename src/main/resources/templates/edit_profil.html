@@ -18,7 +18,7 @@
 <main class="center-main">
     <h1 class="page-title">Mon profil</h1>
 
-    <form th:action="@{/vendeur_profil}" method="post">
+    <form th:action="@{/edit_profil}" method="post">
         <div class="champs">
             <div class="champ">
                 <span class="libelle">Pseudo :</span>
@@ -44,9 +44,9 @@
             <div class="champ champ-adresse">
                 <label for="rue">Adresse (*) :</label>
                 <div class="adresse">
-                <input type="text" id="rue" name="rue" data-th-value="${utilisateur.adresse.rue}" required>
-                <input type="text" id="codePostal" name="codePostal" data-th-value="${utilisateur.adresse.codePostal}" aria-label="Code postal" required>
-                <input type="text" id="ville" name="ville" data-th-value="${utilisateur.adresse.ville}" aria-label="Ville" required>
+                <input type="text" id="rue" name="adresse.rue" data-th-value="${utilisateur.adresse.rue}" required>
+                <input type="text" id="codePostal" name="adresse.codePostal" data-th-value="${utilisateur.adresse.codePostal}" aria-label="Code postal" required>
+                <input type="text" id="ville" name="adresse.ville" data-th-value="${utilisateur.adresse.ville}" aria-label="Ville" required>
                 </div>
             </div>
 
@@ -63,7 +63,7 @@
             <button type="submit" class="btn">Modifier</button>
             <a th:href="@{/modif_mdp}" class="btn">Modifier mot de passe</a>
             <button type="submit" form="form-suppression" class="btn">Supprimer mon compte</button>
-            <a th:href="@{/vendeur_profil}" class="btn">Annuler</a>
+            <a th:href="@{/mon_profil}" class="btn">Annuler</a>
         </div>
     </form>
 
