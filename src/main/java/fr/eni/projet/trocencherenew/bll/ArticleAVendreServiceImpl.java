@@ -1,7 +1,9 @@
 package fr.eni.projet.trocencherenew.bll;
 
+import fr.eni.projet.trocencherenew.bo.Adresse;
 import fr.eni.projet.trocencherenew.bo.ArticleAVendre;
 import fr.eni.projet.trocencherenew.bo.Categorie;
+import fr.eni.projet.trocencherenew.dal.AdresseDAO;
 import fr.eni.projet.trocencherenew.dal.ArticleAVendreDAO;
 import fr.eni.projet.trocencherenew.dal.CategorieDAO;
 import org.springframework.stereotype.Service;
@@ -13,12 +15,14 @@ public class ArticleAVendreServiceImpl implements ArticleAVendreService{
     //Injection des Repository
     private final ArticleAVendreDAO articleAVendreDAO;
     private final CategorieDAO categorieDAO;
+    private final AdresseDAO adresseDAO;
 
     //Constructeur
 
-    public ArticleAVendreServiceImpl(ArticleAVendreDAO articleAVendreDAO, CategorieDAO categorieDAO) {
+    public ArticleAVendreServiceImpl(ArticleAVendreDAO articleAVendreDAO, CategorieDAO categorieDAO, AdresseDAO adresseDAO) {
         this.articleAVendreDAO = articleAVendreDAO;
         this.categorieDAO = categorieDAO;
+        this.adresseDAO = adresseDAO;
     }
 
     @Override
@@ -31,5 +35,26 @@ public class ArticleAVendreServiceImpl implements ArticleAVendreService{
     public List<Categorie> consulterCategories() {
         //On remonte la liste des catégories
         return categorieDAO.findAll();
+    }
+    //permet de retourner l'article via la BDD à partir de l'id
+    @Override
+    public ArticleAVendre consulterArticlesParId(long id) {
+
+        return articleAVendreDAO.findById(id);
+    }
+
+    @Override
+    public ArticleAVendre consulterArticleParId(long id) {
+        // On remonte l'article depuis la BDD
+        ArticleAVendre article = articleAVendreDAO.findById(id);
+        // L'article ne connaît que le numéro de sa catégorie :
+        // on va chercher la catégorie complète (id + libellé) e tl'associe à l'article
+        Categorie categorie = categorieDAO.findById(article.getCategorie().getId());
+        article.setCategorie(categorie);
+        // idem pour l'adresse qu'on associe à l'article
+        Adresse retrait = adresseDAO.findById(article.getRetrait().getId());
+        article.setRetrait(retrait);
+        //retour de l'article complet
+        return article;
     }
 }

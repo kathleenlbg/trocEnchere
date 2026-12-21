@@ -42,4 +42,20 @@ public class ArticleAVendreController {
         model.addAttribute("idCategorie", idCategorie);
         return "index";
     }
+    //afichage du détail d'une vente en indiquant l'indice de l'article dans l'url
+    @GetMapping("/detail_ma_vente")
+    public String afficherDetailMaVente(@RequestParam long id, Model model, Principal principal) {
+        ArticleAVendre article = articleAVendreService.consulterArticleParId(id);
+        model.addAttribute("article", article);
+
+        // vérification pour savoir si la personne connectée est le vendeur
+        boolean estVendeur = principal != null
+                && principal.getName().equals(article.getVendeur().getPseudo());
+        model.addAttribute("estVendeur", estVendeur);
+
+        if (estVendeur) {
+            return "detail_ma_vente";
+        }
+        return "detail_vente";
+    }
 }

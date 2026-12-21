@@ -1,5 +1,6 @@
 package fr.eni.projet.trocencherenew.dal;
 
+import fr.eni.projet.trocencherenew.bo.Adresse;
 import fr.eni.projet.trocencherenew.bo.ArticleAVendre;
 import fr.eni.projet.trocencherenew.bo.Categorie;
 import fr.eni.projet.trocencherenew.bo.Utilisateur;
@@ -16,12 +17,18 @@ import java.util.List;
 @Repository
 public class ArticleAVendreDAOImpl implements ArticleAVendreDAO {
 
-    private final String FIND_EN_COURS = "SELECT NO_ARTICLE, NOM_ARTICLE, DATE_FIN_ENCHERES, PRIX_INITIAL, PRIX_VENTE, ID_UTILISATEUR, NO_CATEGORIE "
+
+    private final String FIND_EN_COURS = "SELECT NO_ARTICLE, NOM_ARTICLE, DESCRIPTION, STATUT_ENCHERE, DATE_FIN_ENCHERES, PRIX_INITIAL, PRIX_VENTE, ID_UTILISATEUR, NO_CATEGORIE, NO_ADRESSE_RETRAIT "
             + " FROM ARTICLES_A_VENDRE "
             + " WHERE STATUT_ENCHERE = 1 "
             + " AND (:idCategorie = 0 OR NO_CATEGORIE = :idCategorie) "
             + " AND NOM_ARTICLE LIKE :nom";
 
+    //requete SQL qui permet de consulter la vente en renseignant uniquement l'ID (pas d efiltre, la vente est visible même s'il n'y a aucune enchère)
+    private static final String FIND_BY_ID = "SELECT NO_ARTICLE, NOM_ARTICLE, DESCRIPTION, STATUT_ENCHERE, DATE_FIN_ENCHERES, PRIX_INITIAL, PRIX_VENTE, ID_UTILISATEUR, " +
+            "NO_CATEGORIE, NO_ADRESSE_RETRAIT "
+            + "FROM ARTICLES_A_VENDRE "
+            + "WHERE NO_ARTICLE= :id" ;
     @Autowired
     private NamedParameterJdbcTemplate jdbcTemplate;
 
@@ -38,6 +45,14 @@ public class ArticleAVendreDAOImpl implements ArticleAVendreDAO {
 
         return jdbcTemplate.query(FIND_EN_COURS, namedParameters, new ArticleRowMapper());
     }
+    // pemret l'exécution de la requete SQL en renseignant l'id de l'article
+    @Override
+    public ArticleAVendre findById(long id) {
+        MapSqlParameterSource namedParameters = new MapSqlParameterSource();
+        namedParameters.addValue("id", id);
+        //retour d'un seul article et non d'une liste
+        return jdbcTemplate.queryForObject(FIND_BY_ID, namedParameters, new ArticleRowMapper());
+    }
 
     /**
      * Transforme une ligne de résultat SQL en objet ArticleAVendre
@@ -51,6 +66,8 @@ public class ArticleAVendreDAOImpl implements ArticleAVendreDAO {
             article.setDateFinEncheres(rs.getDate("DATE_FIN_ENCHERES").toLocalDate());
             article.setPrixInitial(rs.getInt("PRIX_INITIAL"));
             article.setPrixVente(rs.getInt("PRIX_VENTE")); // NULL en base => 0
+            article.setDescription(rs.getString("DESCRIPTION"));
+            article.setStatut(rs.getInt("STATUT_ENCHERE"));
 
             // Le vendeur : on ne connaît que son pseudo
             Utilisateur vendeur = new Utilisateur();
@@ -61,6 +78,11 @@ public class ArticleAVendreDAOImpl implements ArticleAVendreDAO {
             Categorie categorie = new Categorie();
             categorie.setId(rs.getLong("NO_CATEGORIE"));
             article.setCategorie(categorie);
+
+            // L'adresse de retrait : on ne connaît que son numéro
+            Adresse retrait = new Adresse();
+            retrait.setId(rs.getLong("NO_ADRESSE_RETRAIT"));
+            article.setRetrait(retrait);
 
             return article;
         }
