@@ -1,0 +1,26 @@
+<!-- ===== FILTRES ACHATS / VENTES (mode connecté) ===== -->
+<form data-th-fragment="frag-filtres-logged" id="form-mes-filtres" class="mes-filtres" action="#" th:action="@{/index}" method="get">
+    <div>
+        <label>
+            <input type="radio" id="radio-achats" name="type" value="achats" checked>
+            Achats
+        </label>
+        <select id="select-achats" name="filtreAchats">
+            <option value="ouvertes">Enchères ouvertes</option>
+            <option value="en-cours">Mes enchères en cours</option>
+            <option value="remportees">Mes enchères remportées</option>
+        </select>
+    </div>
+
+    <div>
+        <label>
+            <input type="radio" id="radio-ventes" name="type" value="ventes">
+            Mes ventes
+        </label>
+        <select id="select-ventes" name="filtreVentes" disabled>
+            <option value="en-cours">Mes ventes en cours</option>
+            <option value="non-debutees">Mes ventes non débutées</option>
+            <option value="terminees">Mes ventes terminées</option>
+        </select>
+    </div>
+</form>

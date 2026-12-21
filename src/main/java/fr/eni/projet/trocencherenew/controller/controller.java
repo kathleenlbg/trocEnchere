@@ -7,11 +7,6 @@ import org.springframework.web.bind.annotation.PostMapping;
 @Controller
 public class controller {
 
-    @GetMapping("/index_logged")
-    public String afficherIndexLogged() {
-        return "index_logged";
-    }
-
     @GetMapping("/connexion")
     public String afficherConnexion() {
         return "connexion";
@@ -91,6 +86,6 @@ public class controller {
 
     @PostMapping("/new_photo")
     public String newPhoto(){
-        return "redirect:/index_logged";
+        return "redirect:/index";
     }
 }

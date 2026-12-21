@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!-- Déclaration du fragment principal – le layout layout-demo -->
 <html xmlns:th="http://www.thymeleaf.org"
-      data-th-fragment="layout-projet(titrePage, contenuPage, ressourcesSupp, profilEntete)"  lang="fr">
+      data-th-fragment="layout-projet(titrePage, contenuPage, ressourcesSupp)"  lang="fr">
 <head>
     <meta charset="UTF-8">
     <!-- Rendre variable le titre de la page -->
@@ -16,7 +16,7 @@
 </head>
 <body>
 <!-- Intégration du fragment d'entête -->
-<div data-th-replace="~{fragments/frag-entete :: frag-entete(${profilEntete})}"></div>
+<div data-th-replace="~{fragments/frag-entete :: frag-entete}"></div>
 
 <!-- Rendre variable le contenu de la page -->
 <main data-th-replace="${contenuPage} ?: ~{}">

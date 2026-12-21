@@ -2,8 +2,7 @@
 <!-- Mise en place du layout -->
 <html xmlns:th="http://www.thymeleaf.org" data-th-replace="~{layouts/layout :: layout-projet(titrePage=~{:: title},
                                                          contenuPage=~{:: .center-main},
-                                                         ressourcesSupp=~{:: link},
-                                                         profilEntete='visiteur')}"
+                                                         ressourcesSupp=~{:: link})}"
       lang="fr">
 <head>
     <meta charset="UTF-8">
@@ -16,48 +15,14 @@
 <main class="center-main">
     <h1>Liste des enchères</h1>
     <!-- ===== FILTRES ===== -->
-    <form class="filtres" action="#" th:action="@{/index}" method="get">
-        <div class="filtres-champs">
-            <h2>Filtres :</h2>
+    <div data-th-replace="~{fragments/frag-filtres-main :: frag-filtres-main}"></div>
 
-            <div class="recherche">
-                <span class="recherche-icone" aria-hidden="true">&#128269;</span>
-                <label>
-                    <input type="search" name="nom" placeholder="Le nom de l'article contient">
-                </label>
-            </div>
-
-            <div class="champ-categorie">
-                <label for="categorie">Catégorie :</label>
-                <select id="categorie" name="idCategorie">
-                    <option value="0" th:selected="${idCategorie == 0}">Toutes</option>
-                    <option th:each="categorie : ${categories}" th:value="${categorie.id}" th:text="${categorie.libelle}" th:selected="${categorie.id == idCategorie}"></option>
-                </select>
-            </div>
-        </div>
-
-        <div class="filtres-boutons">
-            <button type="submit" class="btn">Rechercher</button>
-            <a href="#" th:href="@{/index}" class="btn">Annuler</a>
-        </div>
-    </form>
-
+    <!-- ===== FILTRES ACHATS / VENTES (mode connecté) ===== -->
+    <th:block data-th-if="${utilisateur != null}">
+        <div data-th-replace="~{fragments/frag-filtres-logged :: frag-filtres-logged}"></div>
+    </th:block>
     <!-- ===== LISTE DES ENCHÈRES ===== -->
-    <section class="liste-encheres">
-
-        <article th:each="article : ${articles}" class="carte-enchere">
-            <div class="carte-image">
-                <img src="/images/no-image.png" alt="Image de l'article">
-            </div>
-            <div class="carte-infos">
-                <h3><a th:href="@{/detail_vente/{idArticle}(idArticle=${article.id})}" th:text="${article.nom}"></a></h3>
-                <p th:text="|Prix : ${article.prixVente > 0 ? article.prixVente : article.prixInitial}|"></p>
-                <p th:text="|Fin de l'enchère : ${#temporals.format(article.dateFinEncheres, 'dd/MM/yyyy')}|"></p>
-                <p>Vendeur : <a th:href="@{/vendeur_profil/{vendeur}(vendeur=${article.vendeur.pseudo})}" th:text="${article.vendeur.pseudo}"></a></p>
-            </div>
-        </article>
-
-    </section>
+    <div data-th-replace="~{fragments/frag-list-encheres :: frag-list-encheres}"></div>
 </main>
 
 </body>

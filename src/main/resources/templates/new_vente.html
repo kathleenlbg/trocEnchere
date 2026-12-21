@@ -2,8 +2,7 @@
 <!-- Mise en place du layout -->
 <html data-th-replace="~{layouts/layout :: layout-projet(titrePage=~{:: title},
                                                          contenuPage=~{:: .center-main},
-                                                         ressourcesSupp=~{:: link},
-                                                         profilEntete='connecté')}" lang="fr"
+                                                         ressourcesSupp=~{:: link})}" lang="fr"
       xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
@@ -64,7 +63,7 @@
         <div class="actions">
             <button type="submit" class="btn">Suivant</button>
             <button type="submit" form="form-annulation" class="btn">Annuler la vente</button>
-            <a th:href="@{/index_logged}" class="btn">Annuler</a>
+            <a th:href="@{/index}" class="btn">Annuler</a>
         </div>
     </form>
 
