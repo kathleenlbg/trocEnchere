@@ -49,13 +49,13 @@ public class SecurityConfig {
         });
 
         //formulaire par défaut fourni pas Spring
-        //http.formLogin(form-> form.defaultSuccessUrl("/index_logged", true));
+        //http.formLogin(form-> form.defaultSuccessUrl("/index", true));
         /**
          * Connexion au site
          */
         http.formLogin(form-> form
                 .loginPage("/connexion")
-                .defaultSuccessUrl("/index_logged", true));
+                .defaultSuccessUrl("/index", true));
 
         /**
          * Déconnexion du site et suppression des cookies

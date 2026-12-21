@@ -1,0 +1,25 @@
+<form data-th-fragment="frag-filtres-main" class="filtres" action="#" th:action="@{/index}" method="get">
+    <div class="filtres-champs">
+        <h2>Filtres :</h2>
+
+        <div class="recherche">
+            <span class="recherche-icone" aria-hidden="true">&#128269;</span>
+            <label>
+                <input type="search" name="nom" placeholder="Le nom de l'article contient">
+            </label>
+        </div>
+
+        <div class="champ-categorie">
+            <label for="categorie">Catégorie :</label>
+            <select id="categorie" name="idCategorie">
+                <option value="0" th:selected="${idCategorie == 0}">Toutes</option>
+                <option th:each="categorie : ${categories}" th:value="${categorie.id}" th:text="${categorie.libelle}" th:selected="${categorie.id == idCategorie}"></option>
+            </select>
+        </div>
+    </div>
+
+    <div class="filtres-boutons">
+        <button type="submit" class="btn">Rechercher</button>
+        <a href="#" th:href="@{/index}" class="btn">Annuler</a>
+    </div>
+</form>

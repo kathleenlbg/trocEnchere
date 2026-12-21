@@ -1,7 +1,9 @@
 package fr.eni.projet.trocencherenew.controller;
 
+import fr.eni.projet.trocencherenew.bll.ArticleAVendreService;
 import fr.eni.projet.trocencherenew.bll.UtilisateurService;
 import fr.eni.projet.trocencherenew.bo.Adresse;
+import fr.eni.projet.trocencherenew.bo.ArticleAVendre;
 import fr.eni.projet.trocencherenew.bo.Utilisateur;
 import fr.eni.projet.trocencherenew.exceptions.BusinessException;
 import org.springframework.stereotype.Controller;
@@ -12,7 +14,6 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestParam;
 
 import java.security.Principal;
 
@@ -66,8 +67,8 @@ public class UtilisateurController {
     }
 
     @GetMapping("/vendeur_profil/{vendeur}")
-    public String afficherVendeur(Model model, Principal principal, @PathVariable String vendeur){
-        Utilisateur v = utilisateurService.readByPseudo(principal.getName());
+    public String afficherVendeur(Model model, @PathVariable String vendeur){
+        Utilisateur v = utilisateurService.readByPseudo(vendeur);
         model.addAttribute("vendeur", v);
         return "vendeur_profil";
     }
@@ -78,5 +79,4 @@ public class UtilisateurController {
         utilisateurService.modifier(utilisateur);
         return "redirect:/mon_profil";
     }
-
 }

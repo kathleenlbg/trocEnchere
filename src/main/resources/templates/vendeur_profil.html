@@ -2,8 +2,7 @@
 <!-- Mise en place du layout -->
 <html xmlns:th="http://www.thymeleaf.org" data-th-replace="~{layouts/layout :: layout-projet(titrePage=~{:: title},
                                                          contenuPage=~{:: .center-main},
-                                                         ressourcesSupp=~{:: link},
-                                                         profilEntete='connecté')}"
+                                                         ressourcesSupp=~{:: link})}"
       lang="fr">
 <head>
     <meta charset="UTF-8">
@@ -31,7 +30,7 @@
             <span data-th-text="${vendeur.telephone}">06 12 34 56 78</span>
         </div>
 
-        <a data-th-href="@{/index_logged}" class="btn btn-modifier">Retour</a>
+        <a data-th-href="@{/index}" class="btn btn-modifier">Retour</a>
     </div>
 </main>
 

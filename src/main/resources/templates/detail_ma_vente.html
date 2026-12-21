@@ -2,8 +2,7 @@
 <!-- Mise en place du layout -->
 <html data-th-replace="~{layouts/layout :: layout-projet(titrePage=~{:: title},
                                                          contenuPage=~{:: .center-main},
-                                                         ressourcesSupp=~{:: link},
-                                                         profilEntete='connecté')}" lang="fr"
+                                                         ressourcesSupp=~{:: link})}" lang="fr"
       xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
@@ -58,7 +57,7 @@
     </div>
 
     <div class="actions">
-        <a th:href="@{/index_logged}" class="btn">Retour</a>
+        <a th:href="@{/index}" class="btn">Retour</a>
     </div>
 </main>
 </body>

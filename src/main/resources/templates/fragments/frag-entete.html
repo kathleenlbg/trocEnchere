@@ -1,13 +1,14 @@
 <!-- entête commun à l'ensemble des pages du site ;
 change selon la page consultée
 
+UPDATE : Les modes ne sont plus nécessaires | remplacés par le th-if utilisateur != null
 3 styles de pages différents :
 - "mode visiteur" = page d'accueil du site où personne n'est connecté (pour la page 1)
 - "mode connecté"= l'ensemble des pages visibles pour le visiteur connecté (toutes sauf les pages 1,2 et 5)
 -->
 
 
-<header data-th-fragment="frag-entete(mode)">
+<header data-th-fragment="frag-entete">
     <span id="nav-title">
           <img alt="Logo Eni-Enchères" data-th-src="@{/images/logoENI_Encheres.png}"> Eni-Enchères
     </span>
@@ -18,13 +19,13 @@ change selon la page consultée
 
         <!-- header pour un visiteur non connecté (rajout de l'onglet "S'inscrire - Se connecter")-->
         <!-- # = en attendant l'adresse des pages-->
-        <a data-th-if="${mode == 'visiteur'}" th:href="@{/connexion}"> S'inscrire - Se connecter</a>
+        <a data-th-unless="${utilisateur !=null}" th:href="@{/connexion}"> S'inscrire - Se connecter</a>
 
         <!-- header pour un visteur connecté (rajout des 3 onglets "vendre un article", "Mon profil", "Se déconnecter")-->
-        <span data-th-if="${mode == 'connecté'}">
+        <span data-th-if="${utilisateur != null}">
           <a href="#" th:href="@{/new_vente}"> Vendre un article </a>
           <a href="#" th:href="@{/mon_profil}"> Mon profil </a>
-          <a href="#" th:href="@{/index}"> Se déconnecter </a>
+          <a href="#" th:href="@{/logout}"> Se déconnecter </a>
         </span>
     </nav>
     <div class="infos-session">
@@ -32,7 +33,7 @@ change selon la page consultée
             <!-- fonctionnalité de thymeleaf qui permet de récupérer la date du jour et la formater comme on veut-->
             <span data-th-text="${#temporals.format(#temporals.createToday(), 'dd/MM/yyyy')}"></span>
         </p>
-        <p data-th-if="${mode =='connecté'}" data-th-text="${pseudoConnecte}"> Participant : coach_toto</p>
+        <p data-th-if="${utilisateur != null}" data-th-text="${pseudoConnecte}"> Participant : coach_toto</p>
     </div>
 
 </header>

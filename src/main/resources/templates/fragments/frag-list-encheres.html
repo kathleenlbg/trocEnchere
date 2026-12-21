@@ -1,0 +1,16 @@
+<!-- ===== LISTE DES ENCHÈRES ===== -->
+<section data-th-fragment="frag-list-encheres" class="liste-encheres">
+
+    <article th:each="article : ${articles}" class="carte-enchere">
+        <div class="carte-image">
+            <img src="/images/no-image.png" alt="Image de l'article">
+        </div>
+        <div class="carte-infos">
+            <h3><a th:href="@{/detail_vente/id={idArticle}(idArticle=${article.id})}" th:text="${article.nom}"></a></h3>
+            <p th:text="|Prix : ${article.prixVente > 0 ? article.prixVente : article.prixInitial}|"></p>
+            <p>Fin de l'enchère : <span th:text="${#temporals.format(article.dateFinEncheres, 'dd/MM/yyyy')}"></span></p>
+            <p>Vendeur : <a th:href="@{/vendeur_profil/{vendeur}(vendeur=${article.vendeur.pseudo})}" th:text="${article.vendeur.pseudo}"></a></p>
+        </div>
+    </article>
+
+</section>
