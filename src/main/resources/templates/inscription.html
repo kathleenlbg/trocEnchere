@@ -16,6 +16,9 @@
     <h1 class="page-title">Nouveau Profil</h1>
 
     <form class="form-profil" th:action="@{/inscription}" th:object="${utilisateur}" action="#" method="post">
+        <!-- Intégration du fragment d'erreur -->
+        <div data-th-replace="~{fragments/frag-errors :: frag-errors}"></div>
+        
         <div class="grille">
             <label for="pseudo">Pseudo (*) :</label>
             <input type="text" id="pseudo" th:field="*{pseudo}" required>

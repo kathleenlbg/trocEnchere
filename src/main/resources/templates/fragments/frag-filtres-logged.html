@@ -2,25 +2,25 @@
 <form data-th-fragment="frag-filtres-logged" id="form-mes-filtres" class="mes-filtres" action="#" th:action="@{/index}" method="get">
     <div>
         <label>
-            <input type="radio" id="radio-achats" name="type" value="achats" checked>
+            <input type="radio" id="radio-achats" name="type" value="achats" th:checked="${type =='achats'}">
             Achats
         </label>
         <select id="select-achats" name="filtreAchats">
-            <option value="ouvertes">Enchères ouvertes</option>
-            <option value="en-cours">Mes enchères en cours</option>
-            <option value="remportees">Mes enchères remportées</option>
+            <option th:selected="${filtreAchats == 'ouvertes'}" value="ouvertes">Enchères ouvertes</option>
+            <option th:selected="${filtreAchats == 'en-cours'}" value="en-cours">Mes enchères en cours</option>
+            <option th:selected="${filtreAchats == 'remportees'}" value="remportees">Mes enchères remportées</option>
         </select>
     </div>
 
     <div>
         <label>
-            <input type="radio" id="radio-ventes" name="type" value="ventes">
+            <input type="radio" id="radio-ventes" name="type" value="ventes" th:checked="${type =='ventes'}">
             Mes ventes
         </label>
-        <select id="select-ventes" name="filtreVentes" disabled>
-            <option value="en-cours">Mes ventes en cours</option>
-            <option value="non-debutees">Mes ventes non débutées</option>
-            <option value="terminees">Mes ventes terminées</option>
+        <select id="select-ventes" name="filtreVentes" th:disabled="${type == 'achats'}">
+            <option th:selected="${filtreVentes == 'en-cours'}" value="en-cours">Mes ventes en cours</option>
+            <option th:selected="${filtreVentes == 'non-debutees'}" value="non-debutees">Mes ventes non débutées</option>
+            <option th:selected="${filtreVentes == 'terminees'}" value="terminees">Mes ventes terminées</option>
         </select>
     </div>
 </form>
