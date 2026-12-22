@@ -16,39 +16,44 @@
 <main class="center-main">
     <h1 class="page-title">Détail d'une vente</h1>
 
+
     <div class="detail">
         <dl>
             <div>
                 <dt>Article :</dt>
-                <dd>Combinaison Spider-Man</dd>
+                <dd data-th-text="${article.nom}">Combinaison Spider-Man</dd>
             </div>
             <div>
                 <dt>Mise à prix :</dt>
-                <dd>1 point(s)</dd>
+                <dd data-th-text="${article.prixInitial}">1 point(s)</dd>
             </div>
             <div>
                 <dt>Catégorie :</dt>
-                <dd>Vêtements</dd>
+                <dd data-th-text="${article.categorie.libelle}">Vêtements</dd>
             </div>
             <div>
                 <dt>Meilleure offre :</dt>
-                <dd>8 point(s) par chausse_pieds</dd>
+                <dd data-th-text="${article.prixVente}">8 point(s) par chausse_pieds</dd>
             </div>
             <div>
                 <dt>Description :</dt>
-                <dd>Description de l'article</dd>
+                <dd data-th-text="${article.description}">Description de l'article</dd>
             </div>
             <div>
                 <dt>Fin de l'enchère :</dt>
-                <dd>12/06/202X</dd>
+                <dd data-th-text="${article.dateFinEncheres}">12/06/202X</dd>
             </div>
             <div class="ligne--large">
                 <dt>Retrait :</dt>
-                <dd>Adresse de retrait</dd>
+                <dd>
+                    <span data-th-text="${article.retrait.rue}">Adresse</span>
+                    <span data-th-text="${article.retrait.codePostal}">de</span>
+                    <span data-th-text="${article.retrait.ville}">retrait</span>
+                </dd>
             </div>
             <div class="ligne--large">
                 <dt>Vendeur :</dt>
-                <dd><a href="mon_profil.html">venom</a></dd>
+                <dd><a href="mon_profil.html" data-th-text="${article.vendeur.pseudo}">venom</a></dd>
             </div>
         </dl>
 

@@ -2,6 +2,7 @@ package fr.eni.projet.trocencherenew.dal;
 
 import fr.eni.projet.trocencherenew.bo.Adresse;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.jdbc.core.BeanPropertyRowMapper;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
 import org.springframework.jdbc.support.GeneratedKeyHolder;
@@ -13,8 +14,12 @@ public class AdresseDAOImpl implements AdresseDAO {
 
     private final String INSERT ="INSERT INTO ADRESSES(RUE, CODE_POSTAL, VILLE, ADRESSE_ENI) "
                                 + " VALUES (:rue, :codePostal, :ville, :adresseEni)";
+
     private  final String UPDATE ="UPDATE ADRESSES SET RUE = :rue, CODE_POSTAL =:codePostal, VILLE =:ville" +
             " WHERE NO_ADRESSE =:noAdresse";
+
+    private final String FIND_BY_ID = "SELECT NO_ADRESSE AS ID, RUE, CODE_POSTAL, VILLE, ADRESSE_ENI FROM ADRESSES " +
+            "WHERE NO_ADRESSE = :id";
     @Autowired
     private NamedParameterJdbcTemplate jdbcTemplate;
 
@@ -45,5 +50,13 @@ public class AdresseDAOImpl implements AdresseDAO {
         namedParameters.addValue("noAdresse", adresse.getId());
 
         jdbcTemplate.update(UPDATE, namedParameters);
+    }
+    //permet de rechercher une adresse par son numéro
+    @Override
+    public Adresse findById(long id) {
+        MapSqlParameterSource namedParameters = new MapSqlParameterSource();
+        namedParameters.addValue("id", id);
+        // queryForObject : on attend qu'une seule adresse
+        return jdbcTemplate.queryForObject(FIND_BY_ID, namedParameters, new BeanPropertyRowMapper<>(Adresse.class));
     }
 }

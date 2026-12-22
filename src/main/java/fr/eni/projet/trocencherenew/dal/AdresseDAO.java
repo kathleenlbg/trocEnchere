@@ -7,4 +7,6 @@ public interface AdresseDAO {
     void create(Adresse adresse);
 
     void update (Adresse adresse);
+
+    Adresse findById(long id);
 }

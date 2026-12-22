@@ -44,10 +44,10 @@ public class controller {
         return "ajout_photo";
     }
 
-    @GetMapping("/detail_ma_vente")
-    public String afficherMaVente() {
-        return "detail_ma_vente";
-    }
+   // @GetMapping("/detail_ma_vente")
+   // public String afficherMaVente() {
+       // return "detail_ma_vente";
+
 
     @GetMapping("/detail_vente")
     public String afficherDetailVente() {

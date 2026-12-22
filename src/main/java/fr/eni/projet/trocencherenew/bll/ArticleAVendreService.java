@@ -9,4 +9,8 @@ public interface ArticleAVendreService {
 
     List<ArticleAVendre> consulterArticles(String nom, long idCategorie);
     List<Categorie> consulterCategories();
+
+
+    ArticleAVendre consulterArticlesParId(long id);
+    ArticleAVendre consulterArticleParId(long id);
 }

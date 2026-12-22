@@ -16,40 +16,45 @@
 <body>
 <main class="center-main">
     <h1 class="page-title">Détail d'une vente</h1>
+    <p data-th-text="${estVendeur}">test</p>
 
     <div class="detail">
         <dl>
             <div>
                 <dt>Article :</dt>
-                <dd>Disque Dur</dd>
+                <dd data-th-text="${article.nom}">Disque Dur</dd>
             </div>
             <div>
                 <dt>Mise à prix :</dt>
-                <dd>1 point(s)</dd>
+                <dd data-th-text="${article.prixInitial}">1 point(s)</dd>
             </div>
             <div>
                 <dt>Catégorie :</dt>
-                <dd>Informatique</dd>
+                <dd data-th-text="${article.categorie.libelle}">Informatique</dd>
             </div>
             <div>
                 <dt>Meilleure offre :</dt>
-                <dd>1 point(s)</dd>
+                <dd data-th-text="${article.prixVente}">1 point(s)</dd>
             </div>
             <div>
                 <dt>Description :</dt>
-                <dd>Description de l'article</dd>
+                <dd data-th-text="${article.description}">Description de l'article</dd>
             </div>
             <div>
                 <dt>Fin de l'enchère :</dt>
-                <dd>01/06/202X</dd>
+                <dd data-th-text="${article.dateFinEncheres}"></dd>
             </div>
             <div class="ligne--large">
                 <dt>Retrait :</dt>
-                <dd>3 rue Mickaël Faraday 44800 SAINT HERBLAIN</dd>
+                <dd>
+                    <span data-th-text="${article.retrait.rue}">3 rue Mickaël Faraday</span>
+                    <span data-th-text="${article.retrait.codePostal}">44800</span>
+                    <span data-th-text="${article.retrait.ville}">SAINT HERBLAIN</span>
+                </dd>
             </div>
             <div class="ligne--large">
                 <dt>Vendeur :</dt>
-                <dd>coach_toto</dd>
+                <dd data-th-text="${article.vendeur.pseudo}">coach_toto</dd>
             </div>
         </dl>
 
