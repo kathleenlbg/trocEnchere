@@ -2,12 +2,17 @@
 <!-- Mise en place du layout -->
 <html xmlns:th="http://www.thymeleaf.org" data-th-replace="~{layouts/layout :: layout-projet(titrePage=~{:: title},
                                                          contenuPage=~{:: .center-main},
-                                                         ressourcesSupp=~{:: link})}"
+                                                         ressourcesSupp=~{:: ressourcesSupp})}"
       lang="fr">
 <head>
     <meta charset="UTF-8">
     <title>Accueil</title>
-    <link rel="stylesheet" href="/css/index.css">
+
+    <th:block th:fragment="ressourcesSupp">
+        <link rel="stylesheet" href="/css/index.css">
+        <script data-th-src="@{/js/filtres.js}" defer></script>
+    </th:block>
+
 </head>
 
 <body>

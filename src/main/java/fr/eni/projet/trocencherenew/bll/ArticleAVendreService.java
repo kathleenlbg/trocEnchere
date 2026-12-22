@@ -10,7 +10,8 @@ public interface ArticleAVendreService {
 
     List<ArticleAVendre> consulterArticles(String nom, long idCategorie);
     List<Categorie> consulterCategories();
-
+    List<ArticleAVendre> consulterArticlesParVendeur(String vendeur, int status);
+    List<ArticleAVendre> consulterArticlesParAcheteur(String acheteur, int status);
 
 
     ArticleAVendre consulterArticleParId(long id);

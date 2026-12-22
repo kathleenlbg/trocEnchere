@@ -17,25 +17,40 @@ import java.util.List;
 @Repository
 public class ArticleAVendreDAOImpl implements ArticleAVendreDAO {
 
-
+    //requête SQL qui permet de lister tous les articles à vendre dont le statut est "en cours"
     private final String FIND_EN_COURS = "SELECT NO_ARTICLE, NOM_ARTICLE, DESCRIPTION, STATUT_ENCHERE, DATE_FIN_ENCHERES, PRIX_INITIAL, PRIX_VENTE, ID_UTILISATEUR, NO_CATEGORIE, NO_ADRESSE_RETRAIT "
             + " FROM ARTICLES_A_VENDRE "
             + " WHERE STATUT_ENCHERE = 1 "
             + " AND (:idCategorie = 0 OR NO_CATEGORIE = :idCategorie) "
             + " AND NOM_ARTICLE LIKE :nom";
 
-    //requete SQL qui permet de consulter la vente en renseignant uniquement l'ID (pas d efiltre, la vente est visible même s'il n'y a aucune enchère)
+    //requête SQL pour liste les articles à vendre par vendeur.
+    private final String FIND_BY_VENDEUR = "SELECT NO_ARTICLE, NOM_ARTICLE, DESCRIPTION, STATUT_ENCHERE, DATE_FIN_ENCHERES, PRIX_INITIAL, PRIX_VENTE, ID_UTILISATEUR, NO_CATEGORIE, NO_ADRESSE_RETRAIT "
+            + " FROM ARTICLES_A_VENDRE "
+            + " WHERE STATUT_ENCHERE = :status "
+            + " AND ID_UTILISATEUR = :vendeur";
+
+    //requête SQL pour liste les articles à vendre par acheteur.
+    private final String FIND_BY_ACHETEUR = "SELECT DISTINCT a.NO_ARTICLE, a.NOM_ARTICLE, a.DESCRIPTION, a.STATUT_ENCHERE, a.DATE_FIN_ENCHERES, a.PRIX_INITIAL, a.PRIX_VENTE, a.ID_UTILISATEUR, a.NO_CATEGORIE, a.NO_ADRESSE_RETRAIT"
+        + " FROM ARTICLES_A_VENDRE a INNER JOIN  ENCHERES b on a.no_article = b.no_article"
+        + " WHERE a.STATUT_ENCHERE = :status"
+        + " AND b.ID_UTILISATEUR = :acheteur";
+
+
+    //requête SQL qui permet de consulter la vente en renseignant uniquement l'ID (pas d efiltre, la vente est visible même s'il n'y a aucune enchère)
     private static final String FIND_BY_ID = "SELECT NO_ARTICLE, NOM_ARTICLE, DESCRIPTION, STATUT_ENCHERE, DATE_FIN_ENCHERES, PRIX_INITIAL, PRIX_VENTE, ID_UTILISATEUR, " +
             "NO_CATEGORIE, NO_ADRESSE_RETRAIT "
             + "FROM ARTICLES_A_VENDRE "
             + "WHERE NO_ARTICLE= :id" ;
 
-    //requete qui crée un nouvela rticle
+    //requete qui crée un nouvel article
     private static final String INSERT ="INSERT INTO ARTICLES_A_VENDRE " +
             "(NOM_ARTICLE, DESCRIPTION, DATE_DEBUT_ENCHERES, DATE_FIN_ENCHERES, STATUT_ENCHERE, " +
             "PRIX_INITIAL, ID_UTILISATEUR, NO_CATEGORIE, NO_ADRESSE_RETRAIT) " +
             "VALUES (:nom, :description, :dateDebutEncheres, :dateFinEncheres, :statut, " +
             ":prixInitial, :vendeur, :categorie, :retrait )";
+            + "WHERE NO_ARTICLE = :id" ;
+  
     @Autowired
     private NamedParameterJdbcTemplate jdbcTemplate;
 
@@ -52,6 +67,26 @@ public class ArticleAVendreDAOImpl implements ArticleAVendreDAO {
 
         return jdbcTemplate.query(FIND_EN_COURS, namedParameters, new ArticleRowMapper());
     }
+
+    @Override
+    public List<ArticleAVendre> findByVendeur(String vendeur, int status) {
+
+        MapSqlParameterSource namedParameters = new MapSqlParameterSource();
+        namedParameters.addValue("vendeur", vendeur);
+        namedParameters.addValue("status", status);
+
+        return jdbcTemplate.query(FIND_BY_VENDEUR, namedParameters, new ArticleRowMapper());
+    }
+
+    @Override
+    public List<ArticleAVendre> findByAcheteur(String acheteur, int status) {
+        MapSqlParameterSource namedParameters = new MapSqlParameterSource();
+        namedParameters.addValue("acheteur", acheteur);
+        namedParameters.addValue("status", status);
+
+        return jdbcTemplate.query(FIND_BY_ACHETEUR, namedParameters, new ArticleRowMapper());
+    }
+
     // pemret l'exécution de la requete SQL en renseignant l'id de l'article
     @Override
     public ArticleAVendre findById(long id) {
