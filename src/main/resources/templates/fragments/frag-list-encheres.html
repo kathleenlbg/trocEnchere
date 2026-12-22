@@ -6,7 +6,7 @@
             <img src="/images/no-image.png" alt="Image de l'article">
         </div>
         <div class="carte-infos">
-            <h3><a th:href="@{/detail_vente/id={idArticle}(idArticle=${article.id})}" th:text="${article.nom}"></a></h3>
+            <h3><a th:href="@{/detail_ma_vente?id={idArticle}(idArticle=${article.id})}" th:text="${article.nom}"></a></h3>
             <p th:text="|Prix : ${article.prixVente > 0 ? article.prixVente : article.prixInitial}|"></p>
             <p>Fin de l'enchère : <span th:text="${#temporals.format(article.dateFinEncheres, 'dd/MM/yyyy')}"></span></p>
             <p>Vendeur : <a th:href="@{/vendeur_profil/{vendeur}(vendeur=${article.vendeur.pseudo})}" th:text="${article.vendeur.pseudo}"></a></p>
