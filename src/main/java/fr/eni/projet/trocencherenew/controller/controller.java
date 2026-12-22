@@ -34,10 +34,10 @@ public class controller {
         return "modif_mdp";
     }
 
-    @GetMapping("/new_vente")
-    public String afficherNewVente() {
-        return "new_vente";
-    }
+   // @GetMapping("/new_vente")
+   // public String afficherNewVente() {
+   //     return "new_vente";
+
 
     @GetMapping("/ajout_photo")
     public String afficherAjoutPhoto() {

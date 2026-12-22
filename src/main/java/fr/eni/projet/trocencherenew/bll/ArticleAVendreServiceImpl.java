@@ -36,6 +36,7 @@ public class ArticleAVendreServiceImpl implements ArticleAVendreService{
         //On remonte la liste des catégories
         return categorieDAO.findAll();
     }
+    //permet de retourner l'article complet (id, catégorie et adresse de retrait)
 
 
     //Permet de retourner les articles appartenant à un vendeur
@@ -48,13 +49,6 @@ public class ArticleAVendreServiceImpl implements ArticleAVendreService{
     @Override
     public List<ArticleAVendre> consulterArticlesParAcheteur(String acheteur, int status) {
         return articleAVendreDAO.findByAcheteur(acheteur, status);
-    }
-
-    //permet de retourner l'article via la BDD à partir de l'id
-    @Override
-    public ArticleAVendre consulterArticlesParId(long id) {
-
-        return articleAVendreDAO.findById(id);
     }
 
     @Override
@@ -70,5 +64,15 @@ public class ArticleAVendreServiceImpl implements ArticleAVendreService{
         article.setRetrait(retrait);
         //retour de l'article complet
         return article;
+    }
+
+    @Override
+    public List<Adresse> consulterAdressesRetrait() {
+        return adresseDAO.findAdressesENI();
+    }
+
+    @Override
+    public void creerVente (ArticleAVendre articleAVendre){
+        articleAVendreDAO.create(articleAVendre);
     }
 }

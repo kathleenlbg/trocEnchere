@@ -11,4 +11,6 @@ public interface ArticleAVendreDAO {
     List<ArticleAVendre> findByAcheteur(String acheteur, int status);
 
     ArticleAVendre findById(long id);
+
+    void create (ArticleAVendre articleAVendre);
 }
