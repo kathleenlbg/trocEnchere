@@ -1,5 +1,6 @@
 package fr.eni.projet.trocencherenew.bll;
 
+import fr.eni.projet.trocencherenew.bo.Adresse;
 import fr.eni.projet.trocencherenew.bo.ArticleAVendre;
 import fr.eni.projet.trocencherenew.bo.Categorie;
 
@@ -11,6 +12,10 @@ public interface ArticleAVendreService {
     List<Categorie> consulterCategories();
 
 
-    ArticleAVendre consulterArticlesParId(long id);
+
     ArticleAVendre consulterArticleParId(long id);
+
+    List<Adresse> consulterAdressesRetrait();
+
+    void creerVente(ArticleAVendre articleAVendre);
 }

@@ -9,4 +9,6 @@ public interface ArticleAVendreDAO {
     List<ArticleAVendre> findEnCours(String nom, long idCategorie);
 
     ArticleAVendre findById(long id);
+
+    void create (ArticleAVendre articleAVendre);
 }

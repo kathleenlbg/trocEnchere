@@ -29,6 +29,13 @@ public class ArticleAVendreDAOImpl implements ArticleAVendreDAO {
             "NO_CATEGORIE, NO_ADRESSE_RETRAIT "
             + "FROM ARTICLES_A_VENDRE "
             + "WHERE NO_ARTICLE= :id" ;
+
+    //requete qui crée un nouvela rticle
+    private static final String INSERT ="INSERT INTO ARTICLES_A_VENDRE " +
+            "(NOM_ARTICLE, DESCRIPTION, DATE_DEBUT_ENCHERES, DATE_FIN_ENCHERES, STATUT_ENCHERE, " +
+            "PRIX_INITIAL, ID_UTILISATEUR, NO_CATEGORIE, NO_ADRESSE_RETRAIT) " +
+            "VALUES (:nom, :description, :dateDebutEncheres, :dateFinEncheres, :statut, " +
+            ":prixInitial, :vendeur, :categorie, :retrait )";
     @Autowired
     private NamedParameterJdbcTemplate jdbcTemplate;
 
@@ -52,6 +59,22 @@ public class ArticleAVendreDAOImpl implements ArticleAVendreDAO {
         namedParameters.addValue("id", id);
         //retour d'un seul article et non d'une liste
         return jdbcTemplate.queryForObject(FIND_BY_ID, namedParameters, new ArticleRowMapper());
+    }
+
+    @Override
+    public void create (ArticleAVendre articleAVendre) {
+        MapSqlParameterSource namedParameters = new MapSqlParameterSource();
+        namedParameters.addValue("nom", articleAVendre.getNom());
+        namedParameters.addValue("description", articleAVendre.getDescription());
+        namedParameters.addValue("dateDebutEncheres", articleAVendre.getDateDebutEncheres());
+        namedParameters.addValue("dateFinEncheres", articleAVendre.getDateFinEncheres());
+        namedParameters.addValue("statut", articleAVendre.getStatut());
+        namedParameters.addValue("prixInitial", articleAVendre.getPrixInitial());
+        namedParameters.addValue("vendeur", articleAVendre.getVendeur().getPseudo());
+        namedParameters.addValue("categorie", articleAVendre.getCategorie().getId());
+        namedParameters.addValue("retrait", articleAVendre.getRetrait().getId());
+
+        jdbcTemplate.update(INSERT, namedParameters);
     }
 
     /**

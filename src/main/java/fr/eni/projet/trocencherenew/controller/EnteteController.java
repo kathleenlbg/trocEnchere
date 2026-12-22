@@ -9,7 +9,7 @@ import java.security.Principal;
 public class EnteteController {
 
     @ModelAttribute("pseudoConnecte")
-    public String ajouterPseudoCOnnecte (Principal principal){
+    public String ajouterPseudoConnecte (Principal principal){
         if (principal==null) {
             return null;
         }

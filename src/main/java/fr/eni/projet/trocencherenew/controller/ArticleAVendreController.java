@@ -2,15 +2,19 @@ package fr.eni.projet.trocencherenew.controller;
 
 import fr.eni.projet.trocencherenew.bll.ArticleAVendreService;
 import fr.eni.projet.trocencherenew.bll.UtilisateurService;
+import fr.eni.projet.trocencherenew.bo.Adresse;
 import fr.eni.projet.trocencherenew.bo.ArticleAVendre;
 import fr.eni.projet.trocencherenew.bo.Categorie;
 import fr.eni.projet.trocencherenew.bo.Utilisateur;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
 import java.security.Principal;
+import java.util.ArrayList;
 import java.util.List;
 
 @Controller
@@ -58,4 +62,32 @@ public class ArticleAVendreController {
         }
         return "detail_vente";
     }
+
+    @GetMapping("/new_vente")
+    public String creerVente (Model model, Principal principal){
+        //formulaire vierge pour créer une nouvelle vente
+        ArticleAVendre articleAVendre =new ArticleAVendre();
+        //identifie la perosnne connectée pour que son adresse apparaisse par défaut dans la liste déroulnate
+        Utilisateur utilisateur =utilisateurService.readByPseudo(principal.getName());
+        articleAVendre.setCategorie(new Categorie());
+        articleAVendre.setRetrait(utilisateur.getAdresse());
+        //permet d'avoir accès aux listes déroulantes des catégories d'articles et des adresses enregistrées en base
+        List<Categorie> categories = articleAVendreService.consulterCategories();
+        List<Adresse> adresses = articleAVendreService.consulterAdressesRetrait();
+        model.addAttribute("utilisateur", utilisateur);
+        model.addAttribute("article", articleAVendre);
+        model.addAttribute("categories", categories);
+        model.addAttribute("adresses", adresses);
+        return "new_vente";
+    }
+
+    @PostMapping("/new_vente")
+    public String enregistrerVente (@ModelAttribute("article") ArticleAVendre articleAVendre, Principal principal){
+        Utilisateur utilisateur =utilisateurService.readByPseudo(principal.getName());
+        articleAVendre.setVendeur(utilisateur);
+        articleAVendreService.creerVente(articleAVendre);
+        return  "redirect:/ajout_photo";
+    }
+
+
 }

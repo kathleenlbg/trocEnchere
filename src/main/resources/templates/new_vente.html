@@ -17,45 +17,45 @@
 <main class="center-main">
     <h1 class="page-title">Nouvelle vente</h1>
 
-    <form th:action="@{/ajout_photo}" method="post">
+    <form th:action="@{/new_vente}" data-th-object="${article}" method="post">
         <div class="champs">
             <div class="champ">
                 <label for="article">Article (*) :</label>
-                <input type="text" id="article" name="article" value="Fauteuil" required>
+                <input type="text" id="article" data-th-field="*{nom}" required>
             </div>
             <div class="champ">
                 <label for="miseAPrix">Mise à prix (*) :</label>
-                <input type="number" id="miseAPrix" name="miseAPrix" value="3" min="1" required>
+                <input type="number" id="miseAPrix"  data-th-field="*{prixInitial}" value="3" min="1" required>
             </div>
             <div class="champ">
                 <label for="categorie">Catégorie (*) :</label>
-                <select id="categorie" name="categorie" required>
-                    <option value="ameublement" selected>Ameublement</option>
-                    <option value="informatique">Informatique</option>
-                    <option value="sport-loisirs">Sport&amp;Loisirs</option>
-                    <option value="vetements">Vêtements</option>
+                <select id="categorie" data-th-field="*{categorie.id}"  required>
+                    <option data-th-each ="categorie :${categories}"
+                            data-th-value="${categorie.id}"
+                            data-th-text="${categorie.libelle}"></option>
+
                 </select>
             </div>
             <div class="champ">
                 <label for="debutEnchere">Début de l'enchère (*) :</label>
-                <input type="date" id="debutEnchere" name="debutEnchere" required>
+                <input type="date" id="debutEnchere" data-th-field="*{dateDebutEncheres}"  required>
             </div>
             <div class="champ">
                 <label for="description">Description (*) :</label>
-                <textarea id="description" name="description" rows="4" required>Fauteuil en cuir rouge</textarea>
+                <textarea id="description"  data-th-field="*{description}" rows="4" required>Fauteuil en cuir rouge</textarea>
             </div>
             <div class="champ">
                 <label for="finEnchere">Fin de l'enchère (*) :</label>
-                <input type="date" id="finEnchere" name="finEnchere" required>
+                <input type="date" id="finEnchere" data-th-field="*{dateFinEncheres}" required>
             </div>
             <div class="champ champ--large">
                 <label for="retrait">Retrait (*) :</label>
-                <select id="retrait" name="retrait" required>
-                    <option value="1" selected>3 rue Mickaël Faraday 44800 SAINT HERBLAIN</option>
-                    <option value="2">2B rue Benjamin Franklin 44800 SAINT HERBLAIN</option>
-                    <option value="3">8 rue Léo Lagrange 35131 CHARTRES DE BRETAGNE</option>
-                    <option value="4">2 rue Georges Perros 29000 QUIMPER</option>
-                    <option value="5">19 avenue Léo Lagrange 79000 NIORT</option>
+                <select id="retrait" data-th-field="*{retrait.id}" required>
+                    <option data-th-value="${utilisateur.adresse.id}"
+                            data-th-text="|${utilisateur.adresse.rue} ${utilisateur.adresse.codePostal} ${utilisateur.adresse.ville}|"></option>
+                    <option data-th-each ="adresse_eni :${adresses}"
+                            data-th-value="${adresse_eni.id}"
+                            data-th-text="|${adresse_eni.rue} ${adresse_eni.codePostal} ${adresse_eni.ville}|"></option>
                 </select>
             </div>
         </div>
