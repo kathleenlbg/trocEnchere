@@ -92,9 +92,17 @@ public class ArticleAVendreController {
     }
 
     @GetMapping("/new_vente")
-    public String creerVente (Model model, Principal principal){
-        //formulaire vierge pour créer une nouvelle vente
+    public String creerVente (@RequestParam(required=false) Long id, Model model, Principal principal){
+        //formulaire vierge pour créer une nouvelle vente. Si un id est rensegné dans l'URL, les champs seont remplis des infos de l'article pour pourvoir le modifier
         ArticleAVendre articleAVendre =new ArticleAVendre();
+        if (id != null){
+            articleAVendre = articleAVendreService.consulterArticleParId(id);
+
+            boolean estVendeur = principal.getName().equals(articleAVendre.getVendeur().getPseudo());
+            if (!estVendeur || articleAVendre.getStatut() !=0){
+                return "redirect:/detail_ma_vente?id=" + id;
+            }
+        }
         //identifie la perosnne connectée pour que son adresse apparaisse par défaut dans la liste déroulnate
         Utilisateur utilisateur =utilisateurService.readByPseudo(principal.getName());
         articleAVendre.setCategorie(new Categorie());
@@ -110,12 +118,26 @@ public class ArticleAVendreController {
     }
 
     @PostMapping("/new_vente")
-    public String enregistrerVente (@ModelAttribute("article") ArticleAVendre articleAVendre, Principal principal){
+    public String enregistrerVente (@RequestParam (required =false) Long id, @ModelAttribute("article") ArticleAVendre articleAVendre, Principal principal){
+        if (id !=null && id!=0){
+            //vérfi du statut de la vente et de l'identité du vendeur
+            ArticleAVendre venteEnregistree =articleAVendreService.consulterArticleParId(id);
+            boolean estVendeur = principal.getName().equals(venteEnregistree.getVendeur().getPseudo());
+            //enreigstrement des modifs si c'ets le bon vendeur et qu'il n'y a eu aucune enchère sur cette vente
+            if (estVendeur && venteEnregistree.getStatut() == 0) {
+                articleAVendreService.modifierVente(articleAVendre);
+            }
+            return "redirect:/detail_ma_vente?id=" + id;
+        }
+
+        //si pas d'id remonté, c'est une nouvelle vente
         Utilisateur utilisateur =utilisateurService.readByPseudo(principal.getName());
         articleAVendre.setVendeur(utilisateur);
         articleAVendreService.creerVente(articleAVendre);
         return  "redirect:/ajout_photo";
     }
+
+
 
 
 }

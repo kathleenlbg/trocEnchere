@@ -49,8 +49,13 @@ public class ArticleAVendreDAOImpl implements ArticleAVendreDAO {
             "PRIX_INITIAL, ID_UTILISATEUR, NO_CATEGORIE, NO_ADRESSE_RETRAIT) " +
             "VALUES (:nom, :description, :dateDebutEncheres, :dateFinEncheres, :statut, " +
             ":prixInitial, :vendeur, :categorie, :retrait )";
-            + "WHERE NO_ARTICLE = :id" ;
-  
+
+    //requête qui permet modifier un article
+    private final String UPDATE = "UPDATE ARTICLES_A_VENDRE SET NOM_ARTICLE = :nom, DESCRIPTION = :description, " +
+            "DATE_DEBUT_ENCHERES =:dateDebutEncheres, DATE_FIN_ENCHERES =:dateFinEncheres, PRIX_INITIAL =:prixInitial, " +
+            "NO_CATEGORIE = :idCategorie, NO_ADRESSE_RETRAIT = :idRetrait " +
+            "WHERE NO_ARTICLE = :id";
+
     @Autowired
     private NamedParameterJdbcTemplate jdbcTemplate;
 
@@ -110,6 +115,22 @@ public class ArticleAVendreDAOImpl implements ArticleAVendreDAO {
         namedParameters.addValue("retrait", articleAVendre.getRetrait().getId());
 
         jdbcTemplate.update(INSERT, namedParameters);
+    }
+
+    //enregistre les modifications d'un article
+    @Override
+    public void update(ArticleAVendre articleAVendre) {
+        MapSqlParameterSource namedParameters = new MapSqlParameterSource();
+        namedParameters.addValue("id", articleAVendre.getId());
+        namedParameters.addValue("nom", articleAVendre.getNom());
+        namedParameters.addValue("description", articleAVendre.getDescription());
+        namedParameters.addValue("dateDebutEncheres", articleAVendre.getDateDebutEncheres());
+        namedParameters.addValue("dateFinEncheres", articleAVendre.getDateFinEncheres());
+        namedParameters.addValue("prixInitial", articleAVendre.getPrixInitial());
+        namedParameters.addValue("idCategorie", articleAVendre.getCategorie().getId());
+        namedParameters.addValue("idRetrait", articleAVendre.getRetrait().getId());
+
+        jdbcTemplate.update(UPDATE, namedParameters);
     }
 
     /**

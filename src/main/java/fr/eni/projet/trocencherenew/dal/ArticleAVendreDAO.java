@@ -13,4 +13,6 @@ public interface ArticleAVendreDAO {
     ArticleAVendre findById(long id);
 
     void create (ArticleAVendre articleAVendre);
+
+    void update (ArticleAVendre articleAVendre);
 }

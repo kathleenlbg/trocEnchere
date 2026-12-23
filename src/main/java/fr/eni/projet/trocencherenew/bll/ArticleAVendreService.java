@@ -19,4 +19,6 @@ public interface ArticleAVendreService {
     List<Adresse> consulterAdressesRetrait();
 
     void creerVente(ArticleAVendre articleAVendre);
+
+    void modifierVente(ArticleAVendre articleAVendre);
 }

@@ -75,4 +75,9 @@ public class ArticleAVendreServiceImpl implements ArticleAVendreService{
     public void creerVente (ArticleAVendre articleAVendre){
         articleAVendreDAO.create(articleAVendre);
     }
+
+    @Override
+    public void modifierVente(ArticleAVendre articleAVendre) {
+        articleAVendreDAO.update(articleAVendre);
+    }
 }
