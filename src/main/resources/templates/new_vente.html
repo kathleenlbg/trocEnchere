@@ -18,6 +18,8 @@
     <h1 class="page-title">Nouvelle vente</h1>
 
     <form th:action="@{/new_vente}" data-th-object="${article}" method="post">
+        <!-- permet de cahcher l'id de la vente dans l'url. Si le numéro de vente existe on modifie l'article, sinon, on crée une nouvelle vente -->
+        <input type="hidden" data-th-field="*{id}">
         <div class="champs">
             <div class="champ">
                 <label for="article">Article (*) :</label>

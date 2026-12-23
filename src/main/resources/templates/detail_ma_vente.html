@@ -16,7 +16,7 @@
 <body>
 <main class="center-main">
     <h1 class="page-title">Détail de ma vente</h1>
-    <p data-th-text="${estVendeur}">test</p>
+
 
     <div class="detail">
         <dl>
@@ -62,6 +62,9 @@
     </div>
 
     <div class="actions">
+        <!-- le bouton modifier n'apparaitra que si l'enchère n'a pas commencé (statut =0)-->
+        <a th:if="${article.statut == 0}"
+              th:href="@{/new_vente(id=${article.id})}" class="btn">Modifier</a>
         <a th:href="@{/index}" class="btn">Retour</a>
     </div>
 </main>
