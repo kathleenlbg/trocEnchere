@@ -21,4 +21,7 @@ public interface ArticleAVendreService {
     void creerVente(ArticleAVendre articleAVendre);
 
     void modifierVente(ArticleAVendre articleAVendre);
+
+    void annulerVente(long id);
+
 }
