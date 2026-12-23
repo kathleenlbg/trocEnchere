@@ -31,6 +31,8 @@ public class UtilisateurDAOImpl implements UtilisateurDAO {
     private final String UPDATE = "UPDATE UTILISATEURS SET NOM = :nom, PRENOM = :prenom, EMAIL = :email, TELEPHONE = :telephone "
             + "WHERE PSEUDO = :pseudo";
 
+    private final String UPDATE_CREDIT = "UPDATE UTILISATEURS SET CREDIT = CREDIT + :points WHERE PSEUDO = :pseudo";
+
     @Autowired
     private NamedParameterJdbcTemplate jdbcTemplate;
 
@@ -110,5 +112,14 @@ public class UtilisateurDAOImpl implements UtilisateurDAO {
         namedParameters.addValue("pseudo", utilisateur.getPseudo());
 
         jdbcTemplate.update(UPDATE, namedParameters);
+    }
+
+    @Override
+    public void updateCredit(String pseudo, int points) {
+        MapSqlParameterSource namedParameters = new MapSqlParameterSource();
+        namedParameters.addValue("pseudo", pseudo);
+        namedParameters.addValue("points", points);
+
+        jdbcTemplate.update(UPDATE_CREDIT, namedParameters);
     }
 }

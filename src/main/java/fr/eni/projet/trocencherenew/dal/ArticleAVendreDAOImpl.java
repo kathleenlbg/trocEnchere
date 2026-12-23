@@ -56,6 +56,8 @@ public class ArticleAVendreDAOImpl implements ArticleAVendreDAO {
             "NO_CATEGORIE = :idCategorie, NO_ADRESSE_RETRAIT = :idRetrait " +
             "WHERE NO_ARTICLE = :id";
 
+    private final String UPDATE_PRIX ="UPDATE ARTICLES_A_VENDRE SET PRIX_VENTE = :montant WHERE NO_ARTICLE = :idArticle";
+
     @Autowired
     private NamedParameterJdbcTemplate jdbcTemplate;
 
@@ -131,6 +133,15 @@ public class ArticleAVendreDAOImpl implements ArticleAVendreDAO {
         namedParameters.addValue("idRetrait", articleAVendre.getRetrait().getId());
 
         jdbcTemplate.update(UPDATE, namedParameters);
+    }
+
+    @Override
+    public void updatePrix(long idArticle, int montant) {
+        MapSqlParameterSource namedParameters = new MapSqlParameterSource();
+        namedParameters.addValue("idArticle", idArticle);
+        namedParameters.addValue("montant", montant);
+
+        jdbcTemplate.update(UPDATE_PRIX, namedParameters);
     }
 
     /**

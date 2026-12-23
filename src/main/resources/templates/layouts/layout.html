@@ -15,8 +15,14 @@
     <link rel="icon" href="/images/logoENI_Encheres.png" sizes="32x32">
 </head>
 <body>
+
 <!-- Intégration du fragment d'entête -->
 <div data-th-replace="~{fragments/frag-entete :: frag-entete}"></div>
+
+<!-- Affichage - Erreurs globales -->
+<div class="alerte-erreur" data-th-if="${erreurs != null}">
+    <p data-th-each="err : ${erreurs}" data-th-text="#{${err}}"></p>
+</div>
 
 <!-- Rendre variable le contenu de la page -->
 <main data-th-replace="${contenuPage} ?: ~{}">
