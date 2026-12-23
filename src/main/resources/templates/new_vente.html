@@ -70,7 +70,10 @@
     </form>
 
 
-    <form id="form-annulation" th:action="@{/annuler_vente}" method="post"></form>
+    <form id="form-annulation" th:if="${article.id != null and article.id != 0}"
+          th:action="@{/annuler_vente}" method="post">
+        <input type="hidden" name="id" th:value="${article.id}">
+    </form>
 </main>
 </body>
 </html>
