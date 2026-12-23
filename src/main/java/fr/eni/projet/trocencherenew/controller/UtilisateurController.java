@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
 import java.security.Principal;
 
@@ -39,9 +40,10 @@ public class UtilisateurController {
     // Traitement du formulaire d'inscription
     @PostMapping("/inscription")
     public String inscrire(@ModelAttribute("utilisateur") Utilisateur utilisateur,
-                           BindingResult bindingResult) {
+                           BindingResult bindingResult,
+                           @RequestParam(required = false) String confirmation) {
         try {
-            utilisateurService.inscrire(utilisateur);
+            utilisateurService.inscrire(utilisateur, confirmation);
             return "redirect:/connexion";
         } catch (BusinessException e) {
             e.getClefsExternalisations().forEach(clef -> {
