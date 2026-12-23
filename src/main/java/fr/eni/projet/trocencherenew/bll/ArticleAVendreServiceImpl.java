@@ -80,4 +80,11 @@ public class ArticleAVendreServiceImpl implements ArticleAVendreService{
     public void modifierVente(ArticleAVendre articleAVendre) {
         articleAVendreDAO.update(articleAVendre);
     }
+
+    @Override
+    public void annulerVente(long id) {
+        articleAVendreDAO.delete(id);
+    }
+
+
 }

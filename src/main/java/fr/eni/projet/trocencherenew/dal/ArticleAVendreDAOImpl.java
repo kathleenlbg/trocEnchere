@@ -43,18 +43,21 @@ public class ArticleAVendreDAOImpl implements ArticleAVendreDAO {
             + "FROM ARTICLES_A_VENDRE "
             + "WHERE NO_ARTICLE= :id" ;
 
-    //requete qui crée un nouvel article
+    //requete qui permet de lister la création des nouveaux articles
     private static final String INSERT ="INSERT INTO ARTICLES_A_VENDRE " +
             "(NOM_ARTICLE, DESCRIPTION, DATE_DEBUT_ENCHERES, DATE_FIN_ENCHERES, STATUT_ENCHERE, " +
             "PRIX_INITIAL, ID_UTILISATEUR, NO_CATEGORIE, NO_ADRESSE_RETRAIT) " +
             "VALUES (:nom, :description, :dateDebutEncheres, :dateFinEncheres, :statut, " +
             ":prixInitial, :vendeur, :categorie, :retrait )";
 
-    //requête qui permet modifier un article
+    //requête qui permet de lister les articles modifiés
     private final String UPDATE = "UPDATE ARTICLES_A_VENDRE SET NOM_ARTICLE = :nom, DESCRIPTION = :description, " +
             "DATE_DEBUT_ENCHERES =:dateDebutEncheres, DATE_FIN_ENCHERES =:dateFinEncheres, PRIX_INITIAL =:prixInitial, " +
             "NO_CATEGORIE = :idCategorie, NO_ADRESSE_RETRAIT = :idRetrait " +
             "WHERE NO_ARTICLE = :id";
+
+    //requête qui d'annuler une vente et changer son statut
+    private final String DELETE = "UPDATE ARTICLES_A_VENDRE SET STATUT_ENCHERE = 100 WHERE NO_ARTICLE = :id";
 
     @Autowired
     private NamedParameterJdbcTemplate jdbcTemplate;
@@ -132,6 +135,15 @@ public class ArticleAVendreDAOImpl implements ArticleAVendreDAO {
 
         jdbcTemplate.update(UPDATE, namedParameters);
     }
+
+    @Override
+    public void delete (long id) {
+        MapSqlParameterSource namedParameters = new MapSqlParameterSource();
+        namedParameters.addValue("id", id);
+        jdbcTemplate.update(DELETE, namedParameters);
+    }
+
+    public
 
     /**
      * Transforme une ligne de résultat SQL en objet ArticleAVendre

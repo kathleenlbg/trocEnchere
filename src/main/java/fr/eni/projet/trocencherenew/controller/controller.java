@@ -74,10 +74,10 @@ public class controller {
         return "redirect:/";
     }
 
-    @PostMapping("/annuler_vente")
-    public String annulerVente(){
-        return "redirect:/";
-    }
+    //@PostMapping("/annuler_vente")
+    //public String annulerVente(){
+       // return "redirect:/";
+
 
     @PostMapping("/ajout_photo")
     public String ajoutPhoto(){

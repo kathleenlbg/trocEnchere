@@ -137,7 +137,15 @@ public class ArticleAVendreController {
         return  "redirect:/ajout_photo";
     }
 
+    @PostMapping("/annuler_vente")
+    public String annulerVente (@RequestParam long id, Principal principal){
+            ArticleAVendre venteEnregistree = articleAVendreService.consulterArticleParId(id);
+            boolean estVendeur = principal.getName().equals(venteEnregistree.getVendeur().getPseudo());
+            if (estVendeur && venteEnregistree.getStatut() == 0) {
+                articleAVendreService.annulerVente(id);
+            }
+        return "redirect:/detail_ma_vente?id=" + id;
+        }
 
+    }
 
-
-}
