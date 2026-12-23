@@ -22,7 +22,10 @@
         <dl>
             <div>
                 <dt>Article :</dt>
-                <dd data-th-text="${article.nom}">Disque Dur</dd>
+                <dd>
+                    <span data-th-text="${article.nom}"></span>
+                    <span th:if="${article.statut == 100}">(annulée)</span>
+                </dd>
             </div>
             <div>
                 <dt>Mise à prix :</dt>
