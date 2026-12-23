@@ -6,7 +6,7 @@
       xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Détail d'une vente (acheteur)</title>
+    <title>Détail d'une vente</title>
     <link rel="stylesheet" href="/css/general.css">
     <link rel="stylesheet" href="/css/header.css">
     <link rel="stylesheet" href="/css/detail_vente.css">
@@ -14,59 +14,31 @@
 
 <body>
 <main class="center-main">
-    <h1 class="page-title">Détail d'une vente</h1>
+    <!-- modif du titre selon le profil acheteur ou vendeur-->
+    <h1 class="page-title" data-th-if="${estVendeur}">Détail de ma vente</h1>
+    <h1 class="page-title" data-th-unless="${estVendeur}">Détail d'une vente</h1>
 
 
-    <div class="detail">
-        <dl>
-            <div>
-                <dt>Article :</dt>
-                <dd data-th-text="${article.nom}">Combinaison Spider-Man</dd>
-            </div>
-            <div>
-                <dt>Mise à prix :</dt>
-                <dd data-th-text="${article.prixInitial}">1 point(s)</dd>
-            </div>
-            <div>
-                <dt>Catégorie :</dt>
-                <dd data-th-text="${article.categorie.libelle}">Vêtements</dd>
-            </div>
-            <div>
-                <dt>Meilleure offre :</dt>
-                <dd data-th-text="${meilleure != null} ? |${meilleure.montant} point(s) par ${meilleure.encherisseur.pseudo}| : 'Aucune enchère'">8 point(s) par chausse_pieds</dd>
-            </div>
-            <div>
-                <dt>Description :</dt>
-                <dd data-th-text="${article.description}">Description de l'article</dd>
-            </div>
-            <div>
-                <dt>Fin de l'enchère :</dt>
-                <dd data-th-text="${article.dateFinEncheres}">12/06/202X</dd>
-            </div>
-            <div class="ligne--large">
-                <dt>Retrait :</dt>
-                <dd>
-                    <span data-th-text="${article.retrait.rue}">Adresse</span>
-                    <span data-th-text="${article.retrait.codePostal}">de</span>
-                    <span data-th-text="${article.retrait.ville}">retrait</span>
-                </dd>
-            </div>
-            <div class="ligne--large">
-                <dt>Vendeur :</dt>
-                <dd><a href="mon_profil.html" data-th-text="${article.vendeur.pseudo}">venom</a></dd>
-            </div>
-        </dl>
+    <!-- estVendeur est envoyé par le contrôleur : true si l'utilisateur connecté est le vendeur -->
+    <!-- Le détail de l'article vient de fragments/frag-detail-vente.html -->
+    <div data-th-replace="~{fragments/frag-detail-vente :: frag-detail-vente}"></div>
 
-        <img src="/images/no-image.png" alt="Photo de l'article : Combinaison Spider-Man">
-    </div>
-
-    <form th:action="@{/encherir}" method="post" class="enchere"
+    <!-- acheteur : formulaire pour enchérir -->
+    <form data-th-unless="${estVendeur}" th:action="@{/encherir}" method="post" class="enchere"
           th:with="prix=${article.prixVente > 0 ? article.prixVente : article.prixInitial}">
         <input type="hidden" name="idArticle" th:value="${article.id}">
         <label for="montant">Mon enchère :</label>
         <input type="number" id="montant" name="montant" th:value="${prix + 1}" th:min="${prix + 1}" required>
         <button type="submit" class="btn">Enchérir</button>
     </form>
+
+    <!-- vendeur : boutons -->
+    <div class="actions" data-th-if="${estVendeur}">
+        <!-- le bouton modifier n'apparaitra que si l'enchère n'a pas commencé (statut =0)-->
+        <a th:if="${article.statut == 0}"
+           th:href="@{/new_vente(id=${article.id})}" class="btn">Modifier</a>
+        <a th:href="@{/index}" class="btn">Retour</a>
+    </div>
 </main>
 </body>
 </html>

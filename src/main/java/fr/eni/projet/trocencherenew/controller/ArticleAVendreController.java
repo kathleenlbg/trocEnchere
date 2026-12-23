@@ -89,10 +89,7 @@ public class ArticleAVendreController {
                 && principal.getName().equals(article.getVendeur().getPseudo());
         model.addAttribute("estVendeur", estVendeur);
 
-        if (estVendeur) {
-            return "detail_ma_vente";
-        }
-        return "detail_vente";
+       return "detail_vente";
     }
 
     @GetMapping("/new_vente")
