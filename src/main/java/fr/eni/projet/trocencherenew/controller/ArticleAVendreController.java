@@ -1,6 +1,7 @@
 package fr.eni.projet.trocencherenew.controller;
 
 import fr.eni.projet.trocencherenew.bll.ArticleAVendreService;
+import fr.eni.projet.trocencherenew.bll.EnchereService;
 import fr.eni.projet.trocencherenew.bll.UtilisateurService;
 import fr.eni.projet.trocencherenew.bo.Adresse;
 import fr.eni.projet.trocencherenew.bo.ArticleAVendre;
@@ -22,10 +23,12 @@ public class ArticleAVendreController {
     // Injection du service
     private final ArticleAVendreService articleAVendreService;
     private final UtilisateurService utilisateurService;
+    private final EnchereService enchereService;
 
-    public ArticleAVendreController(UtilisateurService utilisateurService, ArticleAVendreService articleAVendreService) {
+    public ArticleAVendreController(UtilisateurService utilisateurService, ArticleAVendreService articleAVendreService, EnchereService enchereService) {
         this.articleAVendreService = articleAVendreService;
         this.utilisateurService = utilisateurService;
+        this.enchereService = enchereService;
     }
 
     @GetMapping({"/", "/index"})
@@ -74,11 +77,12 @@ public class ArticleAVendreController {
     }
 
 
-    //afichage du détail d'une vente en indiquant l'indice de l'article dans l'url
+    //affichage du détail d'une vente en indiquant l'indice de l'article dans l'url
     @GetMapping("/detail_ma_vente")
     public String afficherDetailMaVente(@RequestParam long id, Model model, Principal principal) {
         ArticleAVendre article = articleAVendreService.consulterArticleParId(id);
         model.addAttribute("article", article);
+        model.addAttribute("meilleure", enchereService.consulterMeilleureEnchere(id));
 
         // vérification pour savoir si la personne connectée est le vendeur
         boolean estVendeur = principal != null
@@ -93,7 +97,7 @@ public class ArticleAVendreController {
 
     @GetMapping("/new_vente")
     public String creerVente (@RequestParam(required=false) Long id, Model model, Principal principal){
-        //formulaire vierge pour créer une nouvelle vente. Si un id est rensegné dans l'URL, les champs seont remplis des infos de l'article pour pourvoir le modifier
+        //formulaire vierge pour créer une nouvelle vente. Si un id est renseigné dans l'URL, les champs seront remplis des infos de l'article pour pourvoir le modifier
         ArticleAVendre articleAVendre =new ArticleAVendre();
         if (id != null){
             articleAVendre = articleAVendreService.consulterArticleParId(id);
@@ -103,7 +107,7 @@ public class ArticleAVendreController {
                 return "redirect:/detail_ma_vente?id=" + id;
             }
         }
-        //identifie la perosnne connectée pour que son adresse apparaisse par défaut dans la liste déroulnate
+        //identifie la personne connectée pour que son adresse apparaisse par défaut dans la liste déroulante
         Utilisateur utilisateur =utilisateurService.readByPseudo(principal.getName());
         articleAVendre.setCategorie(new Categorie());
         articleAVendre.setRetrait(utilisateur.getAdresse());
@@ -120,10 +124,10 @@ public class ArticleAVendreController {
     @PostMapping("/new_vente")
     public String enregistrerVente (@RequestParam (required =false) Long id, @ModelAttribute("article") ArticleAVendre articleAVendre, Principal principal){
         if (id !=null && id!=0){
-            //vérfi du statut de la vente et de l'identité du vendeur
+            //vérif du statut de la vente et de l'identité du vendeur
             ArticleAVendre venteEnregistree =articleAVendreService.consulterArticleParId(id);
             boolean estVendeur = principal.getName().equals(venteEnregistree.getVendeur().getPseudo());
-            //enreigstrement des modifs si c'ets le bon vendeur et qu'il n'y a eu aucune enchère sur cette vente
+            //enregistrement des modifs si c'est le bon vendeur et qu'il n'y a eu aucune enchère sur cette vente
             if (estVendeur && venteEnregistree.getStatut() == 0) {
                 articleAVendreService.modifierVente(articleAVendre);
             }

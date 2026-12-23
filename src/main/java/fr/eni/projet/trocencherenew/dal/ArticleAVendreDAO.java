@@ -16,5 +16,7 @@ public interface ArticleAVendreDAO {
 
     void update (ArticleAVendre articleAVendre);
 
+    void updatePrix (long idArticle, int montant);
+  
     void delete (long id);
 }

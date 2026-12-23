@@ -56,6 +56,9 @@ public class ArticleAVendreDAOImpl implements ArticleAVendreDAO {
             "NO_CATEGORIE = :idCategorie, NO_ADRESSE_RETRAIT = :idRetrait " +
             "WHERE NO_ARTICLE = :id";
 
+    //requête pour modifier le prix de vente de l'article
+    private final String UPDATE_PRIX ="UPDATE ARTICLES_A_VENDRE SET PRIX_VENTE = :montant WHERE NO_ARTICLE = :idArticle";
+  
     //requête qui d'annuler une vente et changer son statut
     private final String DELETE = "UPDATE ARTICLES_A_VENDRE SET STATUT_ENCHERE = 100 WHERE NO_ARTICLE = :id";
 
@@ -137,17 +140,23 @@ public class ArticleAVendreDAOImpl implements ArticleAVendreDAO {
     }
 
     @Override
+    public void updatePrix(long idArticle, int montant) {
+        MapSqlParameterSource namedParameters = new MapSqlParameterSource();
+        namedParameters.addValue("idArticle", idArticle);
+        namedParameters.addValue("montant", montant);
+
+        jdbcTemplate.update(UPDATE_PRIX, namedParameters);
+    }
+    
+    @Override
     public void delete (long id) {
         MapSqlParameterSource namedParameters = new MapSqlParameterSource();
         namedParameters.addValue("id", id);
+      
         jdbcTemplate.update(DELETE, namedParameters);
     }
-
-    public
-
-    /**
-     * Transforme une ligne de résultat SQL en objet ArticleAVendre
-     */
+    
+     //Transforme une ligne de résultat SQL en objet ArticleAVendre
     static class ArticleRowMapper implements RowMapper<ArticleAVendre> {
         @Override
         public ArticleAVendre mapRow(ResultSet rs, int rowNum) throws SQLException {
