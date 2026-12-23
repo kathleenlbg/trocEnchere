@@ -54,6 +54,24 @@
             <a href="#" th:href="@{/index}" class="btn">Annuler</a>
         </div>
     </form>
+
+    <!-- Vérification du mot de passe avant l'envoi (le serveur refait ces contrôles) -->
+    <script>
+        const motDePasse = document.getElementById("motDePasse");
+        const confirmation = document.getElementById("confirmation");
+        const formatMdp = /^(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,20}$/;
+
+        function verifierMotDePasse() {
+            // Un message vide signifie "champ valide" ; sinon le navigateur bloque l'envoi et l'affiche
+            motDePasse.setCustomValidity(formatMdp.test(motDePasse.value) ? ""
+                : "8 à 20 caractères, avec une majuscule, un chiffre et un caractère spécial");
+            confirmation.setCustomValidity(confirmation.value === motDePasse.value ? ""
+                : "Les deux mots de passe ne sont pas identiques");
+        }
+
+        motDePasse.addEventListener("input", verifierMotDePasse);
+        confirmation.addEventListener("input", verifierMotDePasse);
+    </script>
 </main>
 
 </body>
