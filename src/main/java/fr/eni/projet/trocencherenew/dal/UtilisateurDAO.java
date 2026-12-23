@@ -14,4 +14,6 @@ public interface UtilisateurDAO {
 
     void update (Utilisateur utilisateur);
 
+    void updateCredit (String pseudo, int points);
+
 }
