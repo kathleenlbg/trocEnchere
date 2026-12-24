@@ -17,6 +17,8 @@
     <!-- modif du titre selon le profil acheteur ou vendeur-->
     <h1 class="page-title" data-th-if="${estVendeur}">Détail de ma vente</h1>
     <h1 class="page-title" data-th-unless="${estVendeur}">Détail d'une vente</h1>
+    <p class="subtitle" data-th-if="${article.statut == 0}"
+       data-th-text="|Cette vente n'a pas encore débuté, date de début : ${#temporals.format(article.dateDebutEncheres, 'dd/MM/yyyy')}|"></p>
 
 
     <!-- estVendeur est envoyé par le contrôleur : true si l'utilisateur connecté est le vendeur -->
@@ -24,7 +26,7 @@
     <div data-th-replace="~{fragments/frag-detail-vente :: frag-detail-vente}"></div>
 
     <!-- acheteur : formulaire pour enchérir -->
-    <form data-th-unless="${estVendeur}" th:action="@{/encherir}" method="post" class="enchere"
+    <form data-th-if="${estVendeur == false and article.statut == 1}" th:action="@{/encherir}" method="post" class="enchere"
           th:with="prix=${article.prixVente > 0 ? article.prixVente : article.prixInitial}">
         <input type="hidden" name="idArticle" th:value="${article.id}">
         <label for="montant">Mon enchère :</label>

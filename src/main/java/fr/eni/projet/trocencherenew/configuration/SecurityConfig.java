@@ -39,10 +39,11 @@ public class SecurityConfig {
     SecurityFilterChain filterChain (HttpSecurity http) throws Exception{
         http.authorizeHttpRequests(auth -> {
             //url des pages accessibles à tous sans connexion nécessaire
-            auth.requestMatchers("/index", "/connexion", "/inscription", "/error").permitAll();
+            auth.requestMatchers("/index", "/connexion", "/inscription", "/error", "/").permitAll();
             //images et style css accessible à tous
             auth.requestMatchers("/css/*").permitAll();
             auth.requestMatchers("/images/*").permitAll();
+            auth.requestMatchers("/js/*").permitAll();
             //les autres url nécessitent une connexion obligatoire
             auth.anyRequest().authenticated();
 

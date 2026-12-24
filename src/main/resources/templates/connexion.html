@@ -15,6 +15,10 @@
 <main class="center-main">
     <div class="connexion">
 
+        <div class="alerte-erreur" data-th-if="${param.error}">
+            <p data-th-text="#{connexion.erreur}"></p>
+        </div>
+
         <form data-th-action="@{/connexion}" method="post">
             <div class="champ">
                 <label for="identifiant">Identifiant :</label>

@@ -24,6 +24,11 @@
     <p data-th-each="err : ${erreurs}" data-th-text="#{${err}}"></p>
 </div>
 
+<!-- Affichage - Message de succès -->
+<div class="alerte-succes" data-th-if="${succes != null}">
+    <p data-th-text="#{${succes}}"></p>
+</div>
+
 <!-- Rendre variable le contenu de la page -->
 <main data-th-replace="${contenuPage} ?: ~{}">
     Contenu de la page
