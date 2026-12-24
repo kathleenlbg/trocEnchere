@@ -76,9 +76,16 @@ public class UtilisateurController {
     }
 
     @PostMapping("/edit_profil")
-    public String modifierProfil(@ModelAttribute("utilisateur") Utilisateur utilisateur, Principal principal) {
+    public String modifierProfil(@ModelAttribute("utilisateur") Utilisateur utilisateur,
+                                 Model model,
+                                 Principal principal) {
         utilisateur.setPseudo(principal.getName());
-        utilisateurService.modifier(utilisateur);
-        return "redirect:/mon_profil";
+        try {
+            utilisateurService.modifier(utilisateur);
+            return "redirect:/mon_profil";
+        } catch (BusinessException e) {
+            model.addAttribute("erreurs", e.getClefsExternalisations());
+            return "edit_profil";
+        }
     }
 }
