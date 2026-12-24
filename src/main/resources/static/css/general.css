@@ -185,3 +185,20 @@ footer p {
 .alerte-erreur p {
     margin: 0.25rem 0;
 }
+
+/* BLOCK SUCCESS */
+
+.alerte-succes {
+    width: 100%;
+    max-width: 1100px;
+    margin: 1rem auto;
+    padding: 1rem 1.25rem;
+    color: #0f5132;
+    background-color: #d1e7dd;
+    border: 1px solid #a3cfbb;
+    border-left: 5px solid #198754;
+}
+
+.alerte-succes p {
+    margin: 0.25rem 0;
+}

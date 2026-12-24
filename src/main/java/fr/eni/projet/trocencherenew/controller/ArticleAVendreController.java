@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import java.security.Principal;
 import java.util.ArrayList;
@@ -47,6 +48,8 @@ public class ArticleAVendreController {
                         articles = articleAVendreService.consulterArticlesParVendeur(principal.getName(), 0);
                     } else if (filtreVentes !=null && filtreVentes.equals("terminees")) {
                         articles = articleAVendreService.consulterArticlesParVendeur(principal.getName(), 2);
+                    } else if (filtreVentes !=null && filtreVentes.equals("annulees")) {
+                        articles = articleAVendreService.consulterArticlesParVendeur(principal.getName(), 100);
                     } else {
                         articles = articleAVendreService.consulterArticlesParVendeur(principal.getName(), 1);
                     }
@@ -139,12 +142,19 @@ public class ArticleAVendreController {
     }
 
     @PostMapping("/annuler_vente")
-    public String annulerVente (@RequestParam long id, Principal principal){
+    public String annulerVente (@RequestParam long id, Principal principal, RedirectAttributes redirectAttributes){
             ArticleAVendre venteEnregistree = articleAVendreService.consulterArticleParId(id);
             boolean estVendeur = principal.getName().equals(venteEnregistree.getVendeur().getPseudo());
-            if (estVendeur && venteEnregistree.getStatut() == 0) {
-                articleAVendreService.annulerVente(id);
-            }
+
+        //seul le vendeur peut annuler, et uniquement si la vente n'a pas débuté
+        if (estVendeur && venteEnregistree.getStatut() == 0) {
+            articleAVendreService.annulerVente(id);
+            redirectAttributes.addFlashAttribute("succes", "vente.annulation.succes");
+            return "redirect:/index";
+        }
+
+        //annulation refusée : retour au détail avec un message d'erreur
+        redirectAttributes.addFlashAttribute("erreurs", List.of("vente.annulation.refusee"));
         return "redirect:/detail_ma_vente?id=" + id;
         }
 

@@ -1,4 +1,14 @@
-
+.subtitle {
+    width: 80%;
+    max-width: 900px;
+    margin: 1rem auto;
+    padding: 1rem 1.25rem;
+    color: #af6000;
+    background-color: #eadac0;
+    border: 1px solid #cfb5a3;
+    border-radius: 15px;
+    text-align: center;
+}
 .detail {
     max-width: 1000px;
     margin: 30px auto 0;
