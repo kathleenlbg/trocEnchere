@@ -77,17 +77,14 @@ public class UtilisateurController {
 
     @PostMapping("/edit_profil")
     public String modifierProfil(@ModelAttribute("utilisateur") Utilisateur utilisateur,
-                                 BindingResult bindingResult,
+                                 Model model,
                                  Principal principal) {
         utilisateur.setPseudo(principal.getName());
         try {
             utilisateurService.modifier(utilisateur);
             return "redirect:/mon_profil";
         } catch (BusinessException e) {
-                e.getClefsExternalisations().forEach(clef -> {
-                ObjectError error = new ObjectError("globalError", clef);
-                bindingResult.addError(error);
-            });
+            model.addAttribute("erreurs", e.getClefsExternalisations());
             return "edit_profil";
         }
     }

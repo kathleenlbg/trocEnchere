@@ -16,6 +16,10 @@
 <body>
 <main class="center-main">
     <h1 class="page-title">Mon profil</h1>
+    <!-- Messages d'erreur envoyés par le contrôleur -->
+    <div data-th-if="${erreurs}" class="erreurs">
+        <p data-th-each="erreur : ${erreurs}" data-th-text="#{${erreur}}">Message d'erreur</p>
+    </div>
 
     <form th:action="@{/edit_profil}" method="post">
         <div class="champs">
