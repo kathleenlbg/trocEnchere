@@ -164,6 +164,14 @@ public class UtilisateurServiceImpl implements UtilisateurService{
     public void modifier(Utilisateur utilisateurModifie){
         Utilisateur existant = utilisateurDAO.readByPseudo(utilisateurModifie.getPseudo());
 
+        //Si changement de mail, on vérifie qu'il n'est pas déjà utilisé
+        if (!existant.getEmail().equalsIgnoreCase(utilisateurModifie.getEmail())) {
+            BusinessException businessException = new BusinessException();
+            if (!validerEmail(utilisateurModifie.getEmail(), businessException)) {
+                throw businessException;
+            }
+        }
+
         existant.setNom(utilisateurModifie.getNom());
         existant.setPrenom(utilisateurModifie.getPrenom());
         existant.setEmail(utilisateurModifie.getEmail());
